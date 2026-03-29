@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekayasa Perangkat Lunak (RPL) - Profil Jurusan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Menggunakan font Inter (standar modern) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* 1. Desain Gelap dan Glow */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Dark Blue/Purple Background */
+            color: #e0e0e0; /* Light Gray Text */
+            overflow-x: hidden; /* Mencegah scroll horizontal karena animasi */
+        }
+        
+        /* Scrollbar Custom Dark */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #7f00ff; border-radius: 4px; } /* Purple Glow Thumb */
+        ::-webkit-scrollbar-track { background-color: #2c2c43; } /* Dark Track */
+
+        /* Gaya Khusus untuk Kotak Interaktif */
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            background-color: #2c2c43; /* Slightly lighter dark card */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transform: translateY(0);
+            border: 2px solid transparent;
+        }
+        .interactive-card:hover {
+            /* Ungu Glow */
+            box-shadow: 0 0 15px rgba(127, 0, 255, 0.7), 0 0 5px rgba(255, 255, 255, 0.2); 
+            transform: translateY(-5px);
+            border-color: #7f00ff;
+        }
+        
+        /* Custom Text Color Glow */
+        .text-glow-purple {
+            color: #7f00ff;
+            text-shadow: 0 0 5px rgba(127, 0, 255, 0.5);
+        }
+        .text-glow-yellow {
+            color: #ffc107;
+            text-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+        }
+
+        /* Gaya untuk Hover Animasi Tools */
+        .tool-icon-container {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+            cursor: pointer;
+            background-color: #2c2c43;
+            border: 1px solid #7f00ff; /* Tambahkan sedikit border glow */
+        }
+        .tool-icon-container:hover {
+            transform: scale(1.1);
+            /* Kuning Glow */
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.7); 
+            z-index: 10;
+        }
+
+        /* 3. Gaya untuk Marquee Animasi (Sambung Menyambung - Dibuat Mulus) */
+        .marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: #2c2c43; 
+            border-top: 2px solid #7f00ff;
+            border-bottom: 2px solid #7f00ff;
+        }
+        .marquee-content {
+            display: inline-block;
+            /* MODIFIKASI: Kecepatan Ditingkatkan menjadi 10 detik */
+            animation: marquee 10s linear infinite; 
+            padding: 10px 0;
+            width: 200%; 
+            will-change: transform; 
+        }
+        /* Keyframes untuk animasi berjalan mulus tanpa patah-patah */
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+        
+        /* 4. Gaya untuk Halaman Detail (SPA Simulation) */
+        #main-content {
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .detail-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a2e; 
+            color: #e0e0e0;
+            z-index: 1000;
+            display: none; /* Default hidden */
+            overflow-y: auto;
+            padding-top: 5rem;
+            opacity: 0; /* Default opacity */
+            transform: translateX(100%); /* Default position (off-screen) */
+            transition: transform 0.4s, opacity 0.4s; /* Transition for 'out' effect */
+        }
+        
+        /* MODIFIKASI: Halaman Aktif Muncul INSTANT */
+        .detail-page.active {
+            display: block;
+            opacity: 1; 
+            transform: translateX(0); /* Langsung ke posisi 0 */
+            transition: none; /* Hapus transisi saat masuk */
+        }
+
+        /* MODIFIKASI: Animasi Keluar (SlideOut) tetap ada untuk transisi mulus */
+        .detail-page.out {
+            animation: slideOut 0.4s forwards;
+            display: block; 
+            transition: transform 0.4s, opacity 0.4s; /* Tambahkan transisi saat kelas 'out' */
+        }
+
+        /* Keyframes hanya untuk Transisi Keluar */
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0.5; }
+        }
+        
+        /* Style untuk Tombol Kembali */
+        .back-button {
+            transition: background-color 0.3s, transform 0.2s;
+            background-color: #ffc107; 
+            color: #1a1a2e; 
+            font-weight: bold;
+        }
+        .back-button:hover {
+            background-color: #ffdb58;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Gaya untuk card di halaman detail */
+        .detail-card {
+            background-color: #2c2c43;
+            border: 2px solid #7f00ff;
+            box-shadow: 0 0 20px rgba(127, 0, 255, 0.4);
+        }
+        
+        /* Warna Ikon Tools Kustom (Glow) */
+        .tool-icon-container .w-12.h-12, .tool-icon-container img {
+             filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); 
+        }
+        .icon-python { filter: drop-shadow(0 0 5px #ffc107) !important; }
+        .icon-js { filter: drop-shadow(0 0 5px #ffdb58) !important; }
+        .icon-php { filter: drop-shadow(0 0 5px #8080ff) !important; }
+        .icon-java { filter: drop-shadow(0 0 5px #ff5722) !important; }
+        .icon-sql { filter: drop-shadow(0 0 5px #7f00ff) !important; }
+        .icon-c { filter: drop-shadow(0 0 5px #00bcd4) !important; }
+        .icon-flutter { filter: drop-shadow(0 0 5px #42a5f5) !important; }
+        .icon-vscode { filter: drop-shadow(0 0 5px #2196f3) !important; }
+        .icon-github { filter: drop-shadow(0 0 5px #ffffff) !important; }
+        .icon-xampp { filter: drop-shadow(0 0 5px #ff9800) !important; }
+        .icon-figma { filter: drop-shadow(0 0 5px #e91e63) !important; }
+        .icon-postman { filter: drop-shadow(0 0 5px #ff7043) !important; }
+        .icon-docker { 
+            filter: drop-shadow(0 0 5px #03a9f4) !important; 
+        }
+        
+        /* Ikon untuk Karier */
+        .icon-karir {
+            filter: drop-shadow(0 0 8px rgba(127, 0, 255, 0.7));
+        }
+
+        /* Header Dark */
+        header {
+            background-color: #2c2c43;
+            border-bottom: 3px solid #7f00ff;
+        }
+        header a {
+            color: #e0e0e0;
+        }
+        header a:hover {
+            color: #ffc107; 
+        }
+
+        /* Section Title Custom */
+        .section-title i {
+            filter: drop-shadow(0 0 5px rgba(127, 0, 255, 0.7));
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+
+    <div id="main-content">
+        <header class="sticky top-0 shadow-lg z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <h1 class="text-3xl font-extrabold text-glow-purple tracking-tight">RPL <span class="text-white">| Software Engineering</span></h1>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#tentang" class="font-medium transition duration-150">Tentang</a>
+                    <a href="#siklus" class="font-medium transition duration-150">Siklus Pengembangan SW</a>
+                    <a href="#mapel" class="font-medium transition duration-150">Mapel Produktif</a>
+                    <a href="#karir" class="font-medium transition duration-150">Peluang Karier</a>
+                </nav>
+                <button class="md:hidden text-gray-400 hover:text-white">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <section id="tentang" class="bg-white/5 p-8 md:p-12 rounded-xl shadow-2xl mb-16 border-t-4 border-glow-purple">
+                <h2 class="text-4xl font-bold text-white mb-6 flex items-center section-title">
+                    <i data-lucide="code-square" class="w-8 h-8 mr-3 text-glow-purple"></i>
+                    Rekayasa Perangkat Lunak (RPL)
+                </h2>
+                <p class="text-xl text-gray-300 leading-relaxed">
+                    Jurusan Rekayasa Perangkat Lunak (RPL) atau Software Engineering adalah program keahlian yang mendalami proses pengembangan perangkat lunak, mulai dari tahap analisis kebutuhan, desain, pengodean (coding), pengujian (testing), hingga pemeliharaan. 
+                    Siswa RPL tidak hanya belajar cara membuat program, tetapi juga bagaimana merancang arsitektur sistem yang efisien, aman, dan mudah dikembangkan untuk menyelesaikan masalah nyata.
+                </p>
+            </section>
+
+            <section id="siklus" class="mb-16">
+                <div class="flex items-center mb-4 section-title">
+                    <i data-lucide="refresh-ccw" class="w-8 h-8 text-glow-purple mr-3"></i>
+                    <h2 class="text-3xl font-bold text-white">Siklus Pengembangan Software</h2>
+                </div>
+                <p class="text-lg text-gray-400 mb-8">
+                    Jurusan RPL mengajarkan siklus hidup pengembangan perangkat lunak secara komprehensif dari perencanaan hingga pemeliharaan.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Perencanaan (Planning)" 
+                         data-icon='clipboard-list' 
+                         data-color='blue'
+                         data-description="Perencanaan adalah tahap awal di mana kebutuhan pengguna dianalisis, ruang lingkup proyek ditentukan, dan sumber daya dialokasikan. Ini melibatkan pembuatan dokumen persyaratan fungsional dan non-fungsional.">
+                        <i data-lucide="clipboard-list" class="w-8 h-8 text-blue-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">1. Perencanaan (Planning)</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Analisis Kebutuhan</p>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Desain Sistem (System Design)" 
+                         data-icon='layout' 
+                         data-color='yellow'
+                         data-description="Tahap ini berfokus pada arsitektur perangkat lunak. Meliputi perancangan basis data, desain antarmuka pengguna (UI/UX), dan penentuan teknologi yang akan digunakan untuk memenuhi persyaratan.">
+                        <i data-lucide="layout" class="w-8 h-8 text-yellow-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">2. Desain Sistem</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Arsitektur & Struktur</p>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Implementasi (Coding / Development)" 
+                         data-icon='code' 
+                         data-color='green'
+                         data-description="Ini adalah tahap pengodean (coding) di mana desainer dan programmer menulis kode program berdasarkan spesifikasi desain. Penggunaan standar kode dan kontrol versi (Git) sangat ditekankan.">
+                        <i data-lucide="code" class="w-8 h-8 text-green-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">3. Implementasi</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Penulisan Kode</p>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Pengujian (Testing)" 
+                         data-icon='bug' 
+                         data-color='red'
+                         data-description="Bertujuan untuk mengidentifikasi dan memperbaiki *bug* atau *error* dalam sistem. Mencakup *unit testing*, *integration testing*, *system testing*, dan *user acceptance testing* (UAT).">
+                        <i data-lucide="bug" class="w-8 h-8 text-red-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">4. Pengujian (Testing)</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Quality Assurance (QA)</p>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Deployment (Penerapan Sistem)" 
+                         data-icon='cloud-upload' 
+                         data-color='purple'
+                         data-description="Sistem yang telah diuji dan siap digunakan dipasang (di-*deploy*) ke lingkungan produksi atau server. Tahap ini juga melibatkan pelatihan pengguna dan migrasi data.">
+                        <i data-lucide="cloud-upload" class="w-8 h-8 text-purple-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">5. Deployment</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Penerapan Sistem</p>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg" onclick="showDetail(event)"
+                         data-appname="Siklus Pengembangan Software" 
+                         data-title="Pemeliharaan (Maintenance)" 
+                         data-icon='wrench' 
+                         data-color='gray'
+                         data-description="Fase terlama dalam siklus, melibatkan perbaikan bug yang ditemukan setelah rilis, peningkatan fitur, adaptasi terhadap perubahan lingkungan, dan optimalisasi kinerja sistem.">
+                        <i data-lucide="wrench" class="w-8 h-8 text-gray-400 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white">6. Pemeliharaan (Maintenance)</h3>
+                        <p class="text-sm text-gray-400 mt-1">Fokus Pembelajaran: Pembaruan & Optimalisasi</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mapel" class="mb-16">
+                <div class="flex items-center mb-4 section-title">
+                    <i data-lucide="book-open-text" class="w-8 h-8 text-glow-purple mr-3"></i>
+                    <h2 class="text-3xl font-bold text-white">Mata Pelajaran Produktif Inti</h2>
+                </div>
+                <p class="text-lg text-gray-400 mb-8">
+                    Mata pelajaran inti yang akan memperkuat kemampuan teknis dan profesional Anda.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="interactive-card p-6 rounded-lg shadow-lg border-l-4 border-red-500 flex items-center space-x-4" onclick="showDetail(event)"
+                         data-appname="Mata Pelajaran Produktif" 
+                         data-title="Pemrograman Berorientasi Objek (OOP)" 
+                         data-icon='box' 
+                         data-color='red'
+                         data-description="Konsep kelas, objek, dan pewarisan adalah dasar dari OOP. Jurusan ini akan mengajarkan cara merancang program yang terstruktur, modular, dan mudah dikelola menggunakan paradigma objek.">
+                        <i data-lucide="box" class="w-8 h-8 text-red-500"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Pemrograman Berorientasi Objek (OOP)</h3>
+                            <p class="text-sm text-gray-400">Konsep Kelas, Objek, dan Pewarisan</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg shadow-lg border-l-4 border-blue-500 flex items-center space-x-4" onclick="showDetail(event)"
+                         data-appname="Mata Pelajaran Produktif" 
+                         data-title="Basis Data (Database)" 
+                         data-icon='database' 
+                         data-color='blue'
+                         data-description="Mempelajari Struktur Query Language (SQL), teknik Normalisasi untuk integritas data, dan dasar-dasar administrasi server database (MySQL/PostgreSQL). Ini adalah fondasi penting untuk aplikasi modern.">
+                        <i data-lucide="database" class="w-8 h-8 text-blue-500"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Basis Data (Database)</h3>
+                            <p class="text-sm text-gray-400">SQL, Normalisasi, Administrasi Server</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg shadow-lg border-l-4 border-yellow-500 flex items-center space-x-4" onclick="showDetail(event)"
+                         data-appname="Mata Pelajaran Produktif" 
+                         data-title="Pemrograman Web XI" 
+                         data-icon='chrome' 
+                         data-color='yellow'
+                         data-description="Menguasai pengembangan sisi depan (*Frontend*) dengan HTML, CSS, dan JavaScript, serta sisi belakang (*Backend*) menggunakan bahasa populer seperti PHP, termasuk konsep MVC dan RESTful API.">
+                        <i data-lucide="chrome" class="w-8 h-8 text-yellow-500"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Pemrograman Web XI</h3>
+                            <p class="text-sm text-gray-400">Frontend (HTML, JS) & Backend (PHP)</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg shadow-lg border-l-4 border-purple-500 flex items-center space-x-4" onclick="showDetail(event)"
+                         data-appname="Mata Pelajaran Produktif" 
+                         data-title="Dasar Dasar Pengembangan Perangkat Lunak & Gim" 
+                         data-icon='gamepad-2' 
+                         data-color='purple'
+                         data-description="Pelajari fundamental pemrograman: Algoritma, Flowchart, dan Logika Pemrograman. Ini adalah kemampuan berpikir terstruktur yang menjadi bekal utama sebelum masuk ke bahasa pemrograman yang spesifik.">
+                        <i data-lucide="gamepad-2" class="w-8 h-8 text-purple-500"></i>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Dasar Dasar Pengembangan Perangkat Lunak & Gim</h3>
+                            <p class="text-sm text-gray-400">Algoritma, Flowchart, Logika Pemrograman</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="tools" class="mb-16">
+                <div class="flex items-center mb-4 section-title">
+                    <i data-lucide="cpu" class="w-8 h-8 text-glow-purple mr-3"></i>
+                    <h2 class="text-3xl font-bold text-white">Teknologi dan Tools yang Dipelajari</h2>
+                </div>
+                <p class="text-lg text-gray-400 mb-8">
+                    Menguasai teknologi terdepan yang digunakan industri *software development* saat ini.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Python" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" data-description="Bahasa pemrograman serbaguna untuk data science, web development (Django/Flask), dan scripting. Dikenal karena sintaksnya yang bersih dan mudah dipelajari.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-python">
+                        <p class="text-sm font-medium text-gray-300">Python</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="HTML, CSS & JavaScript" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" data-description="Trio inti untuk pengembangan web. HTML (struktur), CSS (gaya), dan JavaScript (interaktivitas dan logika frontend/backend).">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JS Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-js">
+                        <p class="text-sm font-medium text-gray-300">HTML, CSS & JS</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="PHP" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" data-description="Bahasa pemrograman server-side yang populer, terutama untuk web development. Dipelajari bersama framework seperti Laravel atau CodeIgniter.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" alt="PHP Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-php">
+                        <p class="text-sm font-medium text-gray-300">PHP</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Java" data-icon-url="https://upload.wikimedia.org/wikipedia/en/3/30/Java_logo.png" data-description="Bahasa OOP yang banyak digunakan untuk pengembangan aplikasi enterprise, mobile (Android), dan sistem besar. Konsepnya kuat dan terstruktur.">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_logo.png" alt="Java Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-java">
+                        <p class="text-sm font-medium text-gray-300">Java</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="SQL (Structured Query Language)" data-icon-lucide="server" data-description="Bahasa standar untuk mengelola dan memanipulasi basis data relasional (MySQL, PostgreSQL). Kunci dalam peran Database Administrator atau Backend Developer.">
+                        <i data-lucide="server" class="tool-icon w-12 h-12 mx-auto mb-2 text-indigo-400 icon-sql"></i>
+                        <p class="text-sm font-medium text-gray-300">SQL</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="C / C++" data-icon-lucide="hash" data-description="Bahasa dasar yang penting untuk memahami struktur data dan algoritma. Digunakan dalam sistem operasi, pengembangan game, dan pemrograman sistem.">
+                        <i data-lucide="hash" class="tool-icon w-12 h-12 mx-auto mb-2 text-blue-600 icon-c"></i>
+                        <p class="text-sm font-medium text-gray-300">C / C++</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Dart + Flutter" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/4/44/Flutter-logo.svg" data-description="Framework dan bahasa untuk membangun aplikasi mobile (Android/iOS) secara *cross-platform* dari satu basis kode. Fokus pada antarmuka pengguna yang cepat dan indah.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Flutter-logo.svg" alt="Flutter Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-flutter">
+                        <p class="text-sm font-medium text-gray-300">Dart + Flutter</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Visual Studio Code" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" data-description="Editor kode sumber ringan namun kuat yang mendukung berbagai bahasa pemrograman dan ribuan ekstensi untuk produktivitas developer.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" alt="VS Code Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-vscode">
+                        <p class="text-sm font-medium text-gray-300">VS Code</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Git and GitHub" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" data-description="Git adalah sistem kontrol versi terdistribusi, dan GitHub adalah platform *hosting* kode. Penting untuk kolaborasi tim dan manajemen proyek perangkat lunak.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-github">
+                        <p class="text-sm font-medium text-gray-300">Git & GitHub</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="XAMPP / Local Server" data-icon-lucide="layers-3" data-description="Paket perangkat lunak bebas yang berfungsi sebagai server web lokal (Apache, MySQL, PHP/Perl). Digunakan untuk pengembangan web di lingkungan lokal.">
+                        <i data-lucide="layers-3" class="tool-icon w-12 h-12 mx-auto mb-2 text-orange-400 icon-xampp"></i>
+                        <p class="text-sm font-medium text-gray-300">XAMPP</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Figma" data-icon-url="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" data-description="Alat desain antarmuka kolaboratif berbasis cloud. Digunakan untuk merancang UI/UX sebelum implementasi, penting bagi *front-end* dan *designer*.">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" alt="Figma Logo" class="tool-icon w-12 h-12 mx-auto mb-2 icon-figma">
+                        <p class="text-sm font-medium text-gray-300">Figma</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Postman" data-icon-lucide="cloud-cog" data-description="Tool untuk menguji dan memanggil API (*Application Programming Interface*). Penting untuk *backend developer* saat menguji layanan web.">
+                        <i data-lucide="cloud-cog" class="tool-icon w-12 h-12 mx-auto mb-2 text-orange-400 icon-postman"></i>
+                        <p class="text-sm font-medium text-gray-300">Postman</p>
+                    </div>
+                    <div class="tool-icon-container p-4 rounded-xl shadow-md text-center border border-gray-700" onclick="showDetail(event)" data-appname="Tools Development" data-title="Docker" data-icon-lucide="container" data-description="Platform yang memungkinkan developer untuk mengemas aplikasi beserta semua dependensinya ke dalam wadah (*container*). Memudahkan *deployment* dan integrasi berkelanjutan.">
+                        <i data-lucide="container" class="tool-icon w-12 h-12 mx-auto mb-2 text-blue-400 icon-docker"></i> 
+                        <p class="text-sm font-medium text-gray-300">Docker</p>
+                    </div>
+                </div>
+
+                <div class="marquee mt-10 p-4">
+                    <div class="marquee-content flex space-x-12 items-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" class="h-10 opacity-70 icon-python" alt="Python">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" class="h-10 opacity-70 icon-js" alt="JS">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" class="h-10 opacity-70 icon-php" alt="PHP">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_logo.png" class="h-10 opacity-70 icon-java" alt="Java">
+                        <i data-lucide="server" class="w-10 h-10 text-indigo-400 opacity-70 icon-sql"></i>
+                        <i data-lucide="hash" class="w-10 h-10 text-blue-600 opacity-70 icon-c"></i>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Flutter-logo.svg" class="h-10 opacity-70 icon-flutter" alt="Flutter">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" class="h-10 opacity-70 icon-vscode" alt="VS Code">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" class="h-10 opacity-70 icon-github" alt="GitHub">
+                        <i data-lucide="layers-3" class="w-10 h-10 text-orange-400 opacity-70 icon-xampp"></i>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" class="h-10 opacity-70 icon-figma" alt="Figma">
+                        <i data-lucide="cloud-cog" class="w-10 h-10 text-orange-400 opacity-70 icon-postman"></i>
+                        <i data-lucide="container" class="w-10 h-10 text-blue-400 opacity-70 icon-docker"></i>
+                        
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" class="h-10 opacity-70 ml-12 icon-python" alt="Python">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" class="h-10 opacity-70 icon-js" alt="JS">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" class="h-10 opacity-70 icon-php" alt="PHP">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_logo.png" class="h-10 opacity-70 icon-java" alt="Java">
+                        <i data-lucide="server" class="w-10 h-10 text-indigo-400 opacity-70 icon-sql"></i>
+                        <i data-lucide="hash" class="w-10 h-10 text-blue-600 opacity-70 icon-c"></i>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Flutter-logo.svg" class="h-10 opacity-70 icon-flutter" alt="Flutter">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" class="h-10 opacity-70 icon-vscode" alt="VS Code">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" class="h-10 opacity-70 icon-github" alt="GitHub">
+                        <i data-lucide="layers-3" class="w-10 h-10 text-orange-400 opacity-70 icon-xampp"></i>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" class="h-10 opacity-70 icon-figma" alt="Figma">
+                        <i data-lucide="cloud-cog" class="w-10 h-10 text-orange-400 opacity-70 icon-postman"></i>
+                        <i data-lucide="container" class="w-10 h-10 text-blue-400 opacity-70 icon-docker"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section id="karir" class="mb-16">
+                <div class="flex items-center mb-4 section-title">
+                    <i data-lucide="briefcase-business" class="w-8 h-8 text-glow-purple mr-3"></i>
+                    <h2 class="text-3xl font-bold text-white">Peluang Karier Lulusan RPL</h2>
+                </div>
+                <p class="text-lg text-gray-400 mb-8">
+                    Lulusan jurusan RPL memiliki prospek kerja yang sangat luas di era digital dengan berbagai pilihan karier yang menjanjikan.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Software Developer / Programmer" 
+                         data-icon='laptop-2' 
+                         data-color='indigo'
+                         data-description="Menciptakan, memodifikasi, dan memelihara kode sumber perangkat lunak untuk aplikasi desktop atau sistem backend. Membutuhkan penguasaan logika dan bahasa pemrograman.">
+                        <i data-lucide="laptop-2" class="w-10 h-10 text-indigo-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Software Developer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Web Developer" 
+                         data-icon='monitor-dot' 
+                         data-color='green'
+                         data-description="Merancang dan membangun situs web. Bisa menjadi Front-end (fokus UI/UX), Back-end (fokus server & database), atau Full-stack (menguasai keduanya).">
+                        <i data-lucide="monitor-dot" class="w-10 h-10 text-green-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Web Developer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Mobile App Developer" 
+                         data-icon='smartphone' 
+                         data-color='red'
+                         data-description="Mengembangkan aplikasi untuk sistem operasi *mobile* seperti Android atau iOS, menggunakan teknologi native (Java/Kotlin, Swift) atau *cross-platform* (Flutter, React Native).">
+                        <i data-lucide="smartphone" class="w-10 h-10 text-red-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Mobile App Developer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Game Developer" 
+                         data-icon='puzzle' 
+                         data-color='yellow'
+                         data-description="Spesialis dalam merancang, membuat, dan menguji kode untuk video game. Membutuhkan keahlian dalam logika permainan dan mesin game (Unity/Unreal).">
+                        <i data-lucide="puzzle" class="w-10 h-10 text-yellow-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Game Developer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Software Tester / QA" 
+                         data-icon='clipboard-check' 
+                         data-color='blue'
+                         data-description="Bertanggung jawab memastikan kualitas perangkat lunak dengan merencanakan dan menjalankan pengujian (manual maupun otomatis) untuk menemukan *bug* dan cacat sistem.">
+                        <i data-lucide="clipboard-check" class="w-10 h-10 text-blue-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Software Tester / QA</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="System Analyst" 
+                         data-icon='lightbulb' 
+                         data-color='purple'
+                         data-description="Menjembatani gap antara masalah bisnis dan solusi teknologi. Menganalisis kebutuhan pengguna dan merancang spesifikasi teknis untuk programmer.">
+                        <i data-lucide="lightbulb" class="w-10 h-10 text-purple-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">System Analyst</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Database Administrator (DBA)" 
+                         data-icon='fingerprint' 
+                         data-color='cyan'
+                         data-description="Mengelola, memelihara, dan mengamankan basis data perusahaan. Memastikan data selalu tersedia dan terstruktur dengan baik.">
+                        <i data-lucide="fingerprint" class="w-10 h-10 text-cyan-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Database Administrator</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="UI/UX Designer" 
+                         data-icon='palette' 
+                         data-color='pink'
+                         data-description="Fokus pada desain tampilan (UI - User Interface) dan pengalaman pengguna (UX - User Experience) agar aplikasi mudah dan menyenangkan digunakan. Bekerja erat dengan Figma/Sketch.">
+                        <i data-lucide="palette" class="w-10 h-10 text-pink-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">UI/UX Designer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="DevOps Engineer" 
+                         data-icon='git-branch' 
+                         data-color='gray'
+                         data-description="Menggabungkan pengembangan software (Dev) dan operasi IT (Ops) untuk mempersingkat siklus hidup pengembangan sistem dan mempromosikan pengiriman fitur yang berkelanjutan.">
+                        <i data-lucide="git-branch" class="w-10 h-10 text-gray-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">DevOps Engineer</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="IT Support / Helpdesk" 
+                         data-icon='headset' 
+                         data-color='teal'
+                         data-description="Memberikan dukungan teknis dan pemecahan masalah (troubleshooting) bagi pengguna internal atau eksternal terkait perangkat lunak dan sistem.">
+                        <i data-lucide="headset" class="w-10 h-10 text-teal-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">IT Support / Helpdesk</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Cyber Security Specialist" 
+                         data-icon='shield' 
+                         data-color='lime'
+                         data-description="Melindungi sistem, jaringan, dan data dari ancaman digital. Membutuhkan pemahaman mendalam tentang celah keamanan dan praktik pengodean yang aman.">
+                        <i data-lucide="shield" class="w-10 h-10 text-lime-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Cyber Security Specialist</h3>
+                    </div>
+                    <div class="interactive-card p-6 rounded-lg text-center" onclick="showDetail(event)"
+                         data-appname="Peluang Karier" 
+                         data-title="Project Manager IT" 
+                         data-icon='users' 
+                         data-color='orange'
+                         data-description="Memimpin tim pengembangan software, mengelola jadwal proyek, anggaran, dan memastikan proyek selesai sesuai dengan ruang lingkup yang ditetapkan.">
+                        <i data-lucide="users" class="w-10 h-10 text-orange-400 mx-auto mb-3 icon-karir"></i>
+                        <h3 class="text-lg font-semibold text-white">Project Manager IT</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kelebihan" class="mb-16 bg-gray-800 p-8 rounded-xl shadow-inner border-l-4 border-yellow-500">
+                <h2 class="text-3xl font-bold text-white mb-8 flex items-center section-title">
+                    <i data-lucide="star" class="w-8 h-8 text-glow-yellow mr-3 fill-yellow-400"></i>
+                    Kelebihan Jurusan RPL
+                </h2>
+
+                <div class="space-y-4">
+                    <div class="flex items-start bg-gray-700/50 p-5 rounded-lg shadow-md border-l-4 border-green-500">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-green-400 mr-4 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Keterampilan yang Dibutuhkan Industri</h3>
+                            <p class="text-gray-300">Menyediakan keterampilan yang sangat dibutuhkan di dunia kerja modern dan era digital, menjadikan lulusan sangat dicari.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-700/50 p-5 rounded-lg shadow-md border-l-4 border-purple-500">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-purple-400 mr-4 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Cocok untuk Siswa Kreatif</h3>
+                            <p class="text-gray-300">Ideal untuk siswa yang kreatif, logis, dan memiliki *passion* dalam teknologi, karena pengembangan perangkat lunak adalah seni pemecahan masalah.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-700/50 p-5 rounded-lg shadow-md border-l-4 border-blue-500">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-blue-400 mr-4 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Potensi Entrepreneur</h3>
+                            <p class="text-gray-300">Berpotensi untuk bekerja secara *freelance* atau membuka *startup* teknologi sendiri karena memiliki kemampuan teknis untuk membangun produk dari nol.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-700/50 p-5 rounded-lg shadow-md border-l-4 border-orange-500">
+                        <i data-lucide="globe" class="w-6 h-6 text-orange-400 mr-4 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Fleksibilitas Kerja</h3>
+                            <p class="text-gray-300">Dapat bekerja *remote* dari mana saja dengan koneksi internet yang stabil, membuka peluang kerja global (kerja dari rumah).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-gray-900 text-white/70 p-6 text-center border-t-2 border-glow-purple">
+            <p class="text-sm">&copy; 2024 Jurusan Rekayasa Perangkat Lunak. Dibuat dengan semangat Coding.</p>
+        </footer>
+    </div>
+    
+    <div id="detail-page" class="detail-page">
+        <div class="max-w-4xl mx-auto p-8 lg:p-12">
+            
+            <button class="back-button py-2 px-6 rounded-full flex items-center mb-8" onclick="hideDetail()">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Kembali ke Beranda
+            </button>
+
+            <div class="detail-card p-8 rounded-xl">
+                <h4 id="detailAppName" class="text-xl font-medium text-glow-yellow mb-4 border-b border-gray-600 pb-2"></h4>
+                
+                <div class="flex justify-center mb-8">
+                    <div id="detailIconContainer" class="p-4 rounded-full bg-gray-700/50 shadow-lg" style="border: 2px solid #7f00ff;">
+                        </div>
+                </div>
+
+                <h1 id="detailTitle" class="text-5xl font-extrabold text-white text-center mb-6" style="text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);"></h1>
+                
+                <p id="detailDescription" class="text-lg text-gray-300 leading-relaxed text-center"></p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons(); 
+            
+            // Menggunakan event listener untuk seluruh kartu
+            document.querySelectorAll('.interactive-card, .tool-icon-container').forEach(card => {
+                card.addEventListener('click', showDetail);
+            });
+            lucide.createIcons();
+        });
+
+        const mainContent = document.getElementById('main-content');
+        const detailPage = document.getElementById('detail-page');
+        const detailAppName = document.getElementById('detailAppName');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailIconContainer = document.getElementById('detailIconContainer');
+        const detailDescription = document.getElementById('detailDescription');
+
+        const iconColorMap = {
+            'blue': 'text-blue-400',
+            'yellow': 'text-yellow-400',
+            'green': 'text-green-400',
+            'red': 'text-red-400',
+            'purple': 'text-purple-400',
+            'gray': 'text-gray-400',
+            'indigo': 'text-indigo-400',
+            'cyan': 'text-cyan-400',
+            'pink': 'text-pink-400',
+            'lime': 'text-lime-400',
+            'teal': 'text-teal-400',
+            'orange': 'text-orange-400'
+        };
+
+        // Fungsi untuk menampilkan halaman detail (INSTANT)
+        function showDetail(event) {
+            const card = event.currentTarget;
+            
+            const appName = card.getAttribute('data-appname');
+            const title = card.getAttribute('data-title');
+            const description = card.getAttribute('data-description');
+            const iconLucideName = card.getAttribute('data-icon') || card.getAttribute('data-icon-lucide');
+            const iconUrl = card.getAttribute('data-icon-url');
+            const iconColor = card.getAttribute('data-color');
+
+            // 1. Isi Konten Halaman Detail
+            detailAppName.textContent = appName;
+            detailTitle.textContent = title;
+            detailDescription.textContent = description;
+            
+            detailIconContainer.innerHTML = '';
+
+            // 2. Tentukan dan Tampilkan Icon/Logo
+            let iconElement;
+            if (iconUrl) {
+                iconElement = document.createElement('img');
+                iconElement.src = iconUrl;
+                iconElement.alt = title + ' Logo';
+                iconElement.className = 'w-16 h-16 object-contain'; 
+
+                let customClass = '';
+                if (title === 'Python') customClass = 'icon-python';
+                else if (title.includes('JS')) customClass = 'icon-js';
+                else if (title === 'PHP') customClass = 'icon-php';
+                else if (title === 'Java') customClass = 'icon-java';
+                else if (title.includes('Flutter')) customClass = 'icon-flutter';
+                else if (title.includes('Visual Studio Code')) customClass = 'icon-vscode';
+                else if (title.includes('Git')) customClass = 'icon-github';
+                else if (title === 'Figma') customClass = 'icon-figma';
+                iconElement.classList.add(customClass);
+
+            } else if (iconLucideName) {
+                iconElement = document.createElement('i');
+                iconElement.setAttribute('data-lucide', iconLucideName);
+                iconElement.className = 'w-16 h-16'; 
+
+                const colorClass = iconColorMap[iconColor] || 'text-white';
+                iconElement.classList.add(colorClass);
+
+                if (appName === 'Peluang Karier' || appName === 'Mata Pelajaran Produktif' || appName === 'Siklus Pengembangan Software') {
+                    iconElement.classList.add('icon-karir');
+                }
+            }
+
+            if (iconElement) {
+                detailIconContainer.appendChild(iconElement);
+                lucide.createIcons(); 
+            }
+
+            // 3. Logika Transisi INSTANT (Glitch-like)
+            // Sembunyikan main content
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'scale(0.95)';
+            
+            // Tampilkan Detail Page secara INSTANT (menggunakan kelas 'active')
+            detailPage.classList.remove('out'); 
+            detailPage.style.display = 'block'; 
+            detailPage.classList.add('active'); // Memicu CSS untuk tampil langsung (opacity:1, transform:0)
+            
+            lucide.createIcons(); 
+        }
+
+        // Fungsi untuk menyembunyikan halaman detail (Transisi Keluar Mulus)
+        function hideDetail() {
+            // Hapus kelas 'active' (instant) dan tambahkan 'out' (slideOut)
+            detailPage.classList.remove('active');
+            detailPage.classList.add('out'); 
+            
+            // Main content muncul kembali saat halaman detail mulai slide-out
+            mainContent.style.opacity = '1';
+            mainContent.style.transform = 'scale(1)';
+            
+            // Setelah animasi slideOut (0.4s) selesai, sembunyikan total
+            setTimeout(() => {
+                detailPage.classList.remove('out'); 
+                detailPage.style.display = 'none'; 
+            }, 400); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas X RPL 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CORE THEME (FROM ORIGINAL) --- */
+        :root {
+            --color-dark: #1E0A3C;
+            --color-primary: #FAFAFA;
+            --color-secondary: #FFEA00;
+            --color-tertiary: #9932CC;
+            --glow-shadow: 0 0 15px rgba(255, 234, 0, 0.8), 0 0 25px rgba(255, 234, 0, 0.5);
+            --shadow-effect: 0 5px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-dark);
+            background-image: radial-gradient(circle at center, #2d1254 0%, #0c041a 100%);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- LOGIN OVERLAY --- */
+        #login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--color-dark);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: transform 0.8s cubic-bezier(0.87, 0, 0.13, 1);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-secondary);
+            text-align: center;
+            box-shadow: var(--glow-shadow);
+            width: 90%; max-width: 400px;
+        }
+
+        .login-card input {
+            width: 100%; padding: 12px; margin: 20px 0;
+            border-radius: 8px; border: none; outline: none;
+            background: rgba(255,255,255,0.1); color: white;
+            text-align: center; font-size: 1.1rem;
+        }
+
+        .btn-glow {
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 12px 30px; border: none; border-radius: 8px;
+            font-weight: bold; cursor: pointer; width: 100%;
+            box-shadow: var(--glow-shadow); transition: 0.3s;
+        }
+
+        /* --- NAVIGATION (HAMBURGER) --- */
+        .top-bar {
+            position: fixed; top: 0; width: 100%; height: 70px;
+            background: rgba(30, 10, 60, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; padding: 0 20px;
+            z-index: 1000; border-bottom: 1px solid rgba(255,234,0,0.3);
+            justify-content: space-between;
+        }
+
+        .hamburger {
+            font-size: 24px; color: var(--color-secondary);
+            cursor: pointer; z-index: 1100;
+        }
+
+        .sidebar {
+            position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
+            background: rgba(15, 5, 30, 0.95);
+            z-index: 1050; transition: 0.5s;
+            padding-top: 80px; box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .sidebar.active { left: 0; }
+
+        .menu-item {
+            padding: 15px 25px; display: flex; align-items: center; gap: 15px;
+            color: white; text-decoration: none; cursor: pointer;
+            transition: 0.3s; border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 234, 0, 0.1);
+            border-left: 4px solid var(--color-secondary);
+            color: var(--color-secondary);
+        }
+
+        .overlay-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: none; z-index: 1040;
+        }
+
+        /* --- CONTENT WRAPPER --- */
+        .container {
+            max-width: 1200px; margin: 100px auto 40px; padding: 0 20px;
+        }
+
+        section { display: none; animation: fadeIn 0.6s ease; }
+        section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ORIGINAL COMPONENT STYLES (RETAINED) */
+        .card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+        .siswa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+        .siswa-item { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 3px solid var(--color-secondary); }
+        .sosial-media a { color: var(--color-primary); font-size: 24px; margin-right: 15px; transition: 0.3s; }
+        .sosial-media a:hover { color: var(--color-secondary); text-shadow: var(--glow-shadow); }
+        
+        /* Footer Original Style */
+        .footer-content { background: rgba(0,0,0,0.4); padding: 40px 20px; margin-top: 50px; border-top: 1px solid var(--color-secondary); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .partner-list img { height: 40px; filter: grayscale(1); transition: 0.3s; margin: 10px; }
+        .partner-list img:hover { filter: grayscale(0); }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <h2 style="color: var(--color-secondary);">X RPL 1 ACCESS</h2>
+            <p>Silakan Masukkan Kode Keamanan</p>
+            <input type="password" id="passCode" placeholder="Kode Akses...">
+            <button class="btn-glow" onclick="validate()">MASUK</button>
+            <p id="err" style="color: #ff4d4d; margin-top: 10px; display: none;">Akses Ditolak!</p>
+        </div>
+    </div>
+
+    <div class="top-bar">
+        <div class="hamburger" onclick="toggleNav()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="logo" style="font-weight: bold; letter-spacing: 2px;">X RPL 1 <span style="color:var(--color-secondary)">GLOW</span></div>
+        <div onclick="location.reload()" style="cursor: pointer; color: #ff4d4d;"><i class="fas fa-sign-out-alt"></i></div>
+    </div>
+
+    <div class="overlay-bg" id="bgNav" onclick="toggleNav()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="menu-item active" onclick="showTab('home')"><i class="fas fa-home"></i> Beranda</div>
+        <div class="menu-item" onclick="showTab('struktur')"><i class="fas fa-sitemap"></i> Struktur Kelas</div>
+        <div class="menu-item" onclick="showTab('guru')"><i class="fas fa-chalkboard-teacher"></i> Guru Pengajar</div>
+        <div class="menu-item" onclick="showTab('siswa')"><i class="fas fa-users"></i> Daftar Siswa</div>
+        <div class="menu-item" onclick="showTab('jadwal')"><i class="fas fa-calendar-alt"></i> Jadwal Pelajaran</div>
+        <div class="menu-item" onclick="showTab('anonim')"><i class="fas fa-user-secret"></i> Pesan Anonim</div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="home" class="active">
+            <div class="card" style="text-align: center;">
+                <h1 style="color: var(--color-secondary); font-size: 2.5rem; margin-bottom: 20px;">Selamat Datang!</h1>
+                <p>Website Resmi Kelas X RPL 1 - SMKN 1 Pasuruan.</p>
+                <div style="margin-top: 30px;">
+                    <img src="https://ubig.co.id/wp-content/uploads/2023/04/UBIG-LOGO-REVISI-300x111.png" style="width: 150px; border-radius: 10px;">
+                </div>
+            </div>
+        </section>
+
+        <section id="struktur">
+            <h2 style="color: var(--color-secondary); margin-bottom: 20px;"><i class="fas fa-sitemap"></i> Struktur Organisasi</h2>
+            <div class="card" style="text-align: center;">
+                <div class="siswa-item" style="display: inline-block; width: 250px; margin-bottom: 20px;">
+                    <p>Wali Kelas</p>
+                    <strong>Ibu Sri Wahyuni, S.Pd</strong>
+                </div>
+                <div class="siswa-grid">
+                    <div class="siswa-item"><p>Ketua Kelas</p><strong>Ahmad Zaki Ammarul G.</strong></div>
+                    <div class="siswa-item"><p>Wakil Ketua</p><strong>Syehan Abdul Aziz</strong></div>
+                    <div class="siswa-item"><p>Sekretaris 1</p><strong>Adisti Nurul Izza</strong></div>
+                    <div class="siswa-item"><p>Sekretaris 2</p><strong>Almirah Syahnas</strong></div>
+                    <div class="siswa-item"><p>Bendahara 1</p><strong>Maulidatur Rokhmah</strong></div>
+                    <div class="siswa-item"><p>Bendahara 2</p><strong>Zahrotun Nisa</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="guru">
+            <h2 style="color: var(--color-secondary); margin-bottom: 20px;"><i class="fas fa-chalkboard-teacher"></i> Guru Pengajar</h2>
+            <div class="siswa-grid">
+                <div class="siswa-item"><strong>Matematika</strong><p>Bpk Heru</p></div>
+                <div class="siswa-item"><strong>Bahasa Indonesia</strong><p>Ibu Sri Wahyuni</p></div>
+                <div class="siswa-item"><strong>Pemrograman Web</strong><p>Bpk Andi</p></div>
+                <div class="siswa-item"><strong>Informatika</strong><p>Bpk Rofiq</p></div>
+            </div>
+        </section>
+
+        <section id="siswa">
+            <h2 style="color: var(--color-secondary); margin-bottom: 20px;"><i class="fas fa-users"></i> Daftar Siswa (36)</h2>
+            <div class="siswa-grid">
+                <div class="siswa-item">1. Achmad Dhani Shofwan</div>
+                <div class="siswa-item">2. Achmad Khoirul Syafa'</div>
+                <div class="siswa-item">3. Adisti Nurul Izza</div>
+                <div class="siswa-item">4. Ahmad Zaki Ammarul G.</div>
+                <div class="siswa-item">5. Almirah Syahnas</div>
+                <div class="siswa-item">6. Arsyil Amri S.</div>
+                <div class="siswa-item">7. Aura Intan D.P</div>
+                <div class="siswa-item">8. Azriel Adly P.</div>
+                <div class="siswa-item">9. Cantika Aisyah R.</div>
+                <div class="siswa-item">10. Danish Rayhan K.</div>
+                <div class="siswa-item">11. Devika Rahmawati</div>
+                <div class="siswa-item">12. Dzaki Irsyad A.</div>
+                <div class="siswa-item">13. Eka Kurniawan</div>
+                <div class="siswa-item">14. Farhan Maulana</div>
+                <div class="siswa-item">15. Gading Ramadhan</div>
+                <div class="siswa-item">16. Galih Prayoga</div>
+                <div class="siswa-item">17. Hafizh Al-Anshari</div>
+                <div class="siswa-item">18. Ibra Al-Faridzi</div>
+                <div class="siswa-item">19. Intan Permatasari</div>
+                <div class="siswa-item">20. Jihan Kamilah</div>
+                <div class="siswa-item">21. Keisya Azzahra</div>
+                <div class="siswa-item">22. Lana Dwi Kurnia</div>
+                <div class="siswa-item">23. Maulidatur Rokhmah</div>
+                <div class="siswa-item">24. Muhammad Alvin</div>
+                <div class="siswa-item">25. Muhammad Irfan</div>
+                <div class="siswa-item">26. Muhammad Rafli</div>
+                <div class="siswa-item">27. Muhammad Rizky</div>
+                <div class="siswa-item">28. Nadya Syifa</div>
+                <div class="siswa-item">29. Najwa Aulia</div>
+                <div class="siswa-item">30. Putri Ramadhani</div>
+                <div class="siswa-item">31. Raihan Aditya</div>
+                <div class="siswa-item">32. Syehan Abdul Aziz</div>
+                <div class="siswa-item">33. Tiara Anindita</div>
+                <div class="siswa-item">34. Wildan Alif</div>
+                <div class="siswa-item">35. Zahrotun Nisa</div>
+                <div class="siswa-item">36. Zidni Ilma</div>
+            </div>
+        </section>
+
+        <section id="jadwal">
+            <h2 style="color: var(--color-secondary); margin-bottom: 20px;"><i class="fas fa-calendar-alt"></i> Jadwal Mingguan</h2>
+            <div class="siswa-grid">
+                <div class="card"><h3>Senin</h3><p>Upacara, Informatika, Sejarah</p></div>
+                <div class="card"><h3>Selasa</h3><p>Web Statis, Matematika, PKN</p></div>
+                <div class="card"><h3>Rabu</h3><p>Olahraga, B. Inggris, Agama</p></div>
+                <div class="card"><h3>Kamis</h3><p>Basis Data, B. Indonesia, Seni</p></div>
+                <div class="card"><h3>Jumat</h3><p>P5 / Ekstrakurikuler</p></div>
+            </div>
+        </section>
+
+        <section id="anonim">
+            <h2 style="color: var(--color-secondary); margin-bottom: 20px;"><i class="fas fa-user-secret"></i> Pesan Anonim</h2>
+            <div class="card">
+                <textarea placeholder="Tulis pesan rahasiamu di sini..." style="width: 100%; height: 150px; background: rgba(0,0,0,0.2); border: 1px solid #444; color: white; padding: 15px; border-radius: 10px;"></textarea>
+                <button class="btn-glow" style="margin-top: 15px;">Kirim Pesan</button>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="footer-content">
+        <div class="container footer-grid">
+            <div>
+                <h4><i class="fas fa-school"></i> Lokasi Kami</h4>
+                <p style="font-size: 0.8rem; opacity: 0.8;">Jl. Veteran, Bugul Lor, Kec. Panggungrejo, Kota Pasuruan, Jawa Timur 67122</p>
+            </div>
+            <div class="sosial-media">
+                <h4>Ikuti Kami</h4>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="partner-list">
+                <h4>Partner</h4>
+                <img src="https://ubig.co.id/wp-content/uploads/2023/04/UBIG-LOGO-REVISI-300x111.png" alt="UBIG">
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-size: 0.7rem; color: #888;">&copy; 2024 X RPL 1. Built with Modern Stack.</p>
+    </div>
+
+    <script>
+        // LOGIN LOGIC
+        function validate() {
+            const code = document.getElementById('passCode').value;
+            // Gunakan kode '123' untuk masuk (bisa Anda ganti)
+            if(code === '123') {
+                document.getElementById('login-overlay').style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    document.getElementById('login-overlay').style.display = 'none';
+                }, 800);
+            } else {
+                document.getElementById('err').style.display = 'block';
+            }
+        }
+
+        // SIDEBAR NAVIGATION
+        function toggleNav() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('bgNav').style.display = 
+                document.getElementById('sidebar').classList.contains('active') ? 'block' : 'none';
+        }
+
+        // TAB SWITCHING
+        function showTab(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            toggleNav(); // Tutup sidebar setelah pilih
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>

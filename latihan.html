@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas X RPL 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+
+        /* Skema Warna Mewah Glow (Ungu, Putih, Kuning) */
+:root {
+    --color-dark: #1E0A3C;      /* Dominasi Utama: Ungu Sangat Gelap (Mewah) */
+    --color-primary: #FAFAFA;   /* Teks Utama: Putih Bersih */
+    --color-secondary: #FFEA00; /* Aksen & Glow: Kuning Neon/Electric Yellow */
+    --color-tertiary: #9932CC;   /* Aksen Sekunder: Ungu Terang */
+    --glow-shadow: 0 0 15px rgba(255, 234, 0, 0.8), 0 0 25px rgba(255, 234, 0, 0.5); /* Efek Glow Kuning */
+    --shadow-effect: 0 5px 20px rgba(0, 0, 0, 0.7); /* Shadow Kuat untuk Kedalaman */
+}
+
+/* Gaya Dasar Footer */
+footer {
+    background-color: var(--color-dark); 
+    color: var(--color-primary); 
+    padding: 40px 0 20px 0;
+    font-family: 'Consolas', monospace; /* Font Techy untuk kesan glow */
+    border-top: 5px solid var(--color-secondary); /* Garis Kuning Neon */
+    font-size: 0.95em;
+    box-shadow: var(--shadow-effect); 
+    width: 100%;
+    box-sizing: border-box; /* Memastikan padding tidak merusak lebar */
+}
+
+/* Wadah Konten - Menggunakan Flexbox yang Rapi */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    padding: 0 30px; 
+}
+
+/* Ganti CSS yang sudah ada untuk .footer-kolom menjadi ini: */
+.footer-kolom {
+    /* Mengubah basis dari 250px menjadi 180px agar 5 kolom muat di 1200px */
+    flex: 1 1 180px; 
+    margin: 15px 10px; 
+    box-sizing: border-box;
+}
+
+/* Gaya untuk Kolom Partner */
+.footer-partner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Sejajar kiri di desktop */
+}
+
+.partner-list {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Konten logo dan nama di tengah */
+    padding: 10px;
+    background-color: #3D1C59; /* Ungu gelap yang sama dengan kotak keahlian */
+    border-radius: 8px;
+    border: 1px solid var(--color-secondary);
+    box-shadow: 0 0 8px rgba(255, 234, 0, 0.4);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.partner-list:hover {
+    box-shadow: var(--glow-shadow); /* Efek Glow Kuning saat hover */
+    transform: translateY(-5px);
+}
+
+.logo-partner {
+    width: 100px; /* Ukuran logo partner */
+    height: auto;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    /* Efek filter agar logo terlihat bagus di latar gelap */
+    filter: grayscale(10%) brightness(1.2); 
+}
+
+.partner-list p {
+    font-size: 0.8em;
+    color: var(--color-primary);
+    margin: 0;
+    text-align: center;
+}
+
+/* Judul Kolom */
+.footer-kolom h4 {
+    color: var(--color-secondary); /* Kuning Neon */
+    border-bottom: 2px solid var(--color-tertiary); /* Garis Ungu */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255, 234, 0, 0.5); /* Glow tipis di judul */
+}
+.footer-kolom h4 i {
+    margin-right: 10px;
+    color: var(--color-tertiary); 
+}
+
+/* Gaya Tautan Navigasi (Efek Garis Bawah Dinamis & Geser) */
+.footer-kolom a {
+    color: var(--color-primary); 
+    text-decoration: none; 
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+.footer-kolom a::before {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--color-secondary);
+    transition: width 0.3s ease;
+}
+.footer-kolom a:hover {
+    color: var(--color-secondary); 
+    transform: translateX(5px);
+}
+.footer-kolom a:hover::before {
+    width: 100%;
+}
+
+/* --- Logo dan Identitas (BERSINAR & TANPA KOTAK) --- */
+.logo-rpl {
+    width: 45px; /* Ukuran yang bagus */
+    height: 45px; 
+    margin-right: 15px;
+    border: none; /* HILANGKAN BORDER/KOTAK */
+    /* Efek Kuning Glow pada Logo */
+    filter: drop-shadow(0 0 8px rgba(255, 234, 0, 0.7)); 
+}
+
+.teks-jurusan h4 {
+    font-size: 1.2em;
+    color: var(--color-secondary); /* Teks Jurusan Kuning Neon */
+    text-shadow: 0 0 8px rgba(255, 234, 0, 0.4);
+}
+.sekolah-teks {
+    font-size: 0.8em;
+    color: var(--color-primary);
+}
+
+/* --- Gaya Keahlian Utama (GRID BOX - TETAP KOTAK & GLOW) --- */
+.keahlian-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px; 
+}
+
+.keahlian-grid span {
+    background-color: #3D1C59; /* Ungu gelap yang lebih dalam */
+    color: var(--color-primary); 
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    text-align: center;
+    border: 1px solid var(--color-secondary); /* Border Kuning Neon */
+    box-shadow: 0 0 8px rgba(255, 234, 0, 0.4); /* Glow tipis awal */
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.keahlian-grid span:hover {
+    background-color: var(--color-tertiary); /* Ungu Terang saat hover */
+    color: var(--color-light);
+    box-shadow: var(--glow-shadow); /* Glow Kuning Penuh */
+    transform: scale(1.05); /* Efek membesar */
+}
+
+.keahlian-grid i {
+    color: var(--color-secondary); /* Ikon Kuning Neon */
+    margin-right: 5px;
+}
+
+/* --- Gaya Ikon Sosial Media (IKON SAJA & GLOW) --- */
+.sosial-media {
+    display: flex;
+    justify-content: flex-start; /* Sejajar kiri di desktop */
+    margin-top: 10px;
+    gap: 15px;
+}
+
+.sosial-media a {
+    background-color: transparent; 
+    color: var(--color-primary); /* Warna Ikon Putih */
+    width: 40px; 
+    height: 40px; 
+    line-height: 40px; 
+    text-align: center;
+    border-radius: 50%;
+    border: 2px solid var(--color-tertiary); /* Border Ungu */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+    font-size: 1.3em; 
+}
+
+.sosial-media a:hover {
+    background-color: var(--color-secondary); /* Latar belakang Kuning Neon saat hover */
+    color: var(--color-dark); /* Ikon Ungu Gelap */
+    border-color: var(--color-secondary); 
+    transform: translateY(-5px) rotate(5deg); /* Efek mengangkat & putar lembut */
+    box-shadow: var(--glow-shadow); /* Glow Kuning Penuh saat hover */
+}
+
+/* Hak Cipta */
+.hak-cipta {
+    text-align: center;
+    padding: 25px 0 0 0;
+    margin-top: 25px;
+    border-top: 1px solid #3D1C59; 
+    font-size: 0.85em;
+    color: var(--color-primary);
+}
+
+/* --- Media Query (Responsivitas DITINGKATKAN) --- */
+
+/* Tata letak 2 kolom di Tablet */
+@media (max-width: 992px) {
+    .footer-kolom {
+        /* Kembali ke 2 kolom */
+        flex-basis: 45%; 
+        min-width: 45%;
+        margin: 15px 2%;
+    }
+}
+
+/* Tambahkan atau ubah CSS ini untuk menengahkan konten Partner di Mobile */
+    .footer-partner {
+        align-items: center; 
+    }
+
+/* Tata letak 1 kolom di Mobile */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 15px;
+    }
+    .footer-kolom {
+        flex-basis: 100%; 
+        min-width: 100%;
+        margin: 15px 0;
+        text-align: center; /* Tengah konten di mobile */
+    }
+    
+    /* Tengahkan judul dan logo */
+    .footer-kolom h4 {
+        text-align: center;
+        margin: 0 auto 20px auto;
+        width: fit-content; /* Judul tidak melebihi lebar teks */
+    }
+    .logo-jurusan {
+        justify-content: center;
+    }
+
+    /* Tengahkan item daftar dan alamat */
+    .footer-kolom ul, .footer-kolom p {
+        width: fit-content;
+        margin: 0 auto 10px auto;
+        text-align: left; /* Teks tetap rata kiri untuk keterbacaan */
+    }
+
+    /* Keahlian utama tetap 2 kolom */
+    .keahlian-grid {
+        grid-template-columns: 1fr 1fr;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+    
+    /* Tengah ikon sosial media */
+    .sosial-media { 
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+
+        /* --- CSS DARI BERANDA.HTML (File 1) --- */
+        
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* UBAH: Gradien Ungu -> Hitam/Abu-abu */
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            color: #ccc; /* Ubah warna teks default agar terbaca di latar belakang gelap */
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Keyframes untuk Efek Menyala (Glow) */
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(255, 0, 255, 0.6), 0 0 15px rgba(255, 0, 255, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(255, 0, 255, 1), 0 0 25px rgba(255, 0, 255, 0.5); }
+        }
+        
+        /* BARU: Keyframe Glow Hijau (untuk tombol WhatsApp) */
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 10px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(37, 211, 102, 1); }
+            100% { box-shadow: 0 0 10px rgba(37, 211, 102, 0.4); }
+        }
+
+        /* MODIFIKASI: Transisi Halaman & Animasi Glow pada Container */
+        .beranda-container, .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #222; 
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            
+            /* CSS TRANSISI */
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; 
+            opacity: 1; /* Default state */
+            transform: translateY(0); /* Default state */
+        }
+        
+        /* Kelas untuk memulai transisi keluar (dipakai oleh JS) */
+        .page-transition-out {
+            opacity: 0 !important;
+            transform: translateY(20px) !important;
+            pointer-events: none;
+        }
+
+        /* MODIFIKASI: Animasi Glow Tambahan pada Beranda Container */
+        #halaman-beranda {
+            animation: slideUp 1s ease-out, glow-pulse 10s infinite alternate;
+        }
+
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Global Headings */
+        h1, h2, h3 {
+            text-align: center;
+            /* UBAH: Ungu -> Ungu Menyala */
+            color: #ff00ff; 
+            margin-bottom: 20px;
+            transition: color 0.3s ease-in-out;
+        }
+        h1:hover, h2:hover, h3:hover {
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff66ff;
+            text-shadow: 0 0 8px rgba(255, 0, 255, 0.7); /* Tambah efek menyala */
+        }
+
+        /* Section Styling */
+        .section {
+            margin: 40px 0;
+            padding: 20px;
+            /* UBAH: Putih/Abu-abu Terang -> Abu-abu Gelap */
+            background: #333; 
+            color: #ccc;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+            opacity: 0;
+            transform: translateY(30px);
+            /* Tambahkan animasi menyala ringan pada section */
+            animation: glow-pulse 10s infinite alternate; 
+        }
+        .section.fade-in-on-scroll {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 0, 255, 0.4); /* Bayangan Ungu Menyala */
+        }
+
+        /* Main Title Animation */
+        #main-title-beranda {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .1em;
+            /* UBAH: Ungu -> Ungu Menyala */
+            border-right: .15em solid #ff00ff; 
+            width: 0;
+            transition: all 0.5s ease;
+        }
+
+        #main-title-beranda.typed {
+            width: 100%;
+            border-right: none;
+        }
+        
+        /* Jurusan Section (with Background Image) */
+        .jurusan {
+            padding: 40px 20px;
+            background: url('https://plus.unsplash.com/premium_photo-1661882403999-46081e67c401?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE3fHx8ZW58MHx8fHx8') center/cover no-repeat fixed;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .jurusan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* UBAH: Ungu Tua Transparan -> Hitam Gelap Transparan */
+            background-color: rgba(0, 0, 0, 0.7); 
+            z-index: 1;
+            transition: background-color 0.5s ease;
+        }
+        .jurusan:hover::before {
+            /* UBAH: Ungu Tua Lebih Gelap -> Hitam Lebih Gelap */
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+
+        .jurusan * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .jurusan h2, .jurusan p {
+            color: white;
+        }
+        
+        /* MODIFIKASI: Penambahan Jarak pada Teks Software Engineer */
+        .jurusan-info .sub-title {
+            font-size: 18px;
+            font-style: italic;
+            margin-top: 10px; /* Tambah Jarak */
+            margin-bottom: 5px;
+            color: #ff00ff; /* UBAH: Kuning -> Ungu Menyala */
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Jarak antara ikon dan teks */
+        }
+        .jurusan-info .sub-title i {
+             color: #ff00ff; /* UBAH: Kuning -> Ungu Menyala */
+             font-size: 20px;
+        }
+        
+        .jurusan-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .jurusan-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .jurusan .logo {
+            width: 100px;
+            height: 100px;
+            /* Animasi Bergerak: Pulse */
+            animation: pulseLogo 2s ease-in-out infinite; 
+        }
+        @keyframes pulseLogo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .jurusan h2 {
+            margin: 0 0 5px 0;
+            text-align: left;
+            font-size: 28px;
+        }
+        .jurusan p {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .jurusan p i {
+            font-size: 28px;
+        }
+
+        /* Location Section */
+        .location {
+            text-align: center;
+            font-size: 18px;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff00ff;
+        }
+        .location i {
+            /* UBAH: Ungu -> Ungu Menyala */
+            color: #ff00ff;
+            /* Animasi Bergerak & Menyala: Pulse dan Glow ringan */
+            animation: pulse 2s infinite, glow-pulse 5s infinite alternate; 
+            text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Kepala Konsentrasi Keahlian */
+        .kepala-konsentrasi {
+            text-align: center;
+        }
+        .kepala-konsentrasi .icon-placeholder {
+            font-size: 80px;
+            /* UBAH: Ungu -> Ungu Menyala */
+            color: #ff00ff;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease-out, color 0.3s ease-out;
+        }
+        .kepala-konsentrasi .icon-placeholder:hover {
+            transform: rotateY(180deg) scale(1.1);
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff66ff; 
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+
+        /* Penjelasan Jurusan RPL */
+        .penjelasan {
+            line-height: 1.8;
+            text-align: justify;
+            color: #ccc; /* Teks lebih terang */
+            transition: background-color 0.3s ease;
+        }
+        .penjelasan:hover {
+            /* UBAH: Abu-abu Terang -> Abu-abu Lebih Gelap */
+            background-color: #444; 
+        }
+
+        /* Guru Produktif Section */
+        .guru-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .guru-item {
+            flex-basis: 45%;
+            padding: 15px;
+            /* UBAH: Ungu -> Ungu Menyala */
+            border-left: 5px solid #ff00ff; 
+            border-radius: 8px;
+            /* UBAH: Putih -> Hitam/Abu-abu Gelap */
+            background-color: #1a1a1a; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .guru-item:hover {
+            transform: scale(1.05);
+            /* UBAH: Bayangan Ungu Transparan -> Bayangan Ungu Menyala */
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.5); /* Glow saat hover */
+        }
+        .guru-item p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .guru-item .nama {
+            font-weight: bold;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff66ff; 
+        }
+        .guru-item .mapel {
+            font-style: italic;
+            /* UBAH: Ungu -> Ungu Menyala */
+            color: #ff00ff; 
+            font-size: 14px;
+        }
+
+        /* Karya Kami Section */
+        .karya .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .karya img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+        }
+        .karya img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 12px 25px rgba(255, 0, 255, 0.5); /* Bayangan Ungu Menyala */
+            filter: brightness(1.2);
+        }
+        .no-karya {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+            padding: 30px;
+            border: 1px dashed #555; /* Ubah border abu-abu gelap */
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+        .no-karya:hover {
+            /* UBAH: Background Abu-abu Terang -> Abu-abu Gelap */
+            background-color: #222;
+            /* UBAH: Border & Teks Ungu -> Ungu Menyala */
+            border-color: #ff00ff;
+            color: #ff00ff;
+        }
+
+        /* Hubungi Admin Section */
+        .hubungi-admin {
+            text-align: center;
+        }
+        .hubungi-admin .wa-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            /* TETAPKAN: Gradien WhatsApp */
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            /* MODIFIKASI: Animasi Bergerak: Bounce + Glow Hijau */
+            animation: bounce 3s infinite, pulseGreen 4s infinite alternate;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .hubungi-admin .wa-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #128c7e, #25d366);
+            animation: none; /* Hapus animasi saat hover agar fokus pada perubahan background */
+        }
+
+        /* Tentang RPL Section */
+        .tentang-rpl {
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* MODIFIKASI: Slideshow Lebih Keren */
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            perspective: 1000px;
+        }
+        .slide-wrapper {
+            display: flex;
+            width: 500%;
+            transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Springy transition */
+        }
+        .slide-wrapper img {
+            width: 20%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.8);
+            transition: filter 0.5s ease;
+        }
+        .slide-wrapper img.active-slide {
+            filter: brightness(1);
+        }
+        /* MODIFIKASI: Indikator Kuning untuk Slideshow */
+        .slideshow-indicator-wrapper {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+        .slideshow-indicator {
+            height: 8px;
+            width: 8px;
+            background-color: rgba(255, 255, 255, 0.5); /* Abu-abu Transparan */
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .slideshow-indicator.active {
+            background-color: #ffc107; /* KUNING TERANG */
+            box-shadow: 0 0 10px #ffc107, 0 0 20px rgba(255, 193, 7, 0.5);
+            transform: scale(1.5);
+        }
+
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+            transition: 0.4s ease;
+            user-select: none;
+            /* UBAH: Ungu Transparan -> Ungu Menyala Transparan */
+            background-color: rgba(255, 0, 255, 0.7); 
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        /* PERBAIKAN: Tombol Slideshow Kiri */
+        .prev {
+            left: 10px;
+        }
+        /* PERBAIKAN: Tombol Slideshow Kanan */
+        .next {
+            right: 10px;
+        }
+        
+        .prev:hover, .next:hover {
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            background-color: #ff00ff;
+            transform: scale(1.1);
+        }
+
+        /* Tombol Login Beranda */
+        .login-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            /* UBAH: Ungu -> Ungu Menyala */
+            background-color: #ff00ff;
+            color: black; /* Ubah warna teks jadi hitam untuk kontras */
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            z-index: 100;
+            /* Animasi Menyala */
+            animation: glow-pulse 3s infinite alternate; 
+        }
+        .login-btn:hover {
+            /* UBAH: Ungu Tua -> Ungu Menyala Lebih Terang */
+            background-color: #ff66ff;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.7);
+        }
+
+        /* --- CSS DARI LOGIN.HTML (File 2) --- */
+        
+        :root {
+            /* UBAH: Ungu -> Ungu Menyala */
+            --primary-color: #ff00ff; 
+            /* UBAH: Ungu Muda -> Ungu Menyala Lebih Lembut */
+            --secondary-color: #cc00cc;
+            /* TETAPKAN: Kuning Aksen */
+            --accent-color: #ffc107;
+            /* UBAH: Gradien Ungu Muda -> Gradien Hitam/Abu-abu */
+            --background-gradient: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            --box-shadow: 0 10px 30px rgba(255, 0, 255, 0.25);
+            /* UBAH: Putih -> Abu-abu Gelap */
+            --light-bg: #222; 
+            --ig-color: #E4405F;
+            --tiktok-color: #fff; /* Ubah warna ikon tiktok agar terlihat di latar belakang gelap */
+            --whatsapp-color: #39FF14;
+        }
+        
+        /* Container Login/Main Content */
+        .main-container 
+            /* Sudah dimodifikasi di atas untuk transisi */
+        
+        /* New Logout Button Style */
+        .logout-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            z-index: 100;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            /* Animasi Menyala */
+            animation: glow-pulse 3s infinite alternate; 
+        }
+        .logout-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.7);
+            background-color: #c82333;
+            animation: none;
+        }
+
+        /* LOGIN PAGE */
+        .login-wrapper {
+            max-width: 450px;
+            padding: 40px;
+            margin: 0 auto;
+            /* UBAH: Abu-abu Terang -> Abu-abu Gelap */
+            background: var(--light-bg); 
+            border-radius: 15px;
+            /* UBAH: Bayangan Ungu -> Bayangan Ungu Menyala */
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.4); 
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .login-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .role-selection {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .role-card {
+            flex-grow: 1;
+            padding: 20px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            /* UBAH: Ungu Muda -> Abu-abu Gelap */
+            background-color: #333; 
+            border: 2px solid #555;
+            transition: all 0.3s ease;
+            color: #ccc;
+        }
+        .role-card i {
+            font-size: 30px;
+            margin-bottom: 10px;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: var(--primary-color);
+        }
+        .role-card.active {
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            border-color: var(--primary-color); 
+            /* UBAH: Abu-abu Terang -> Ungu Menyala Transparan */
+            background-color: rgba(255, 0, 255, 0.1); 
+            /* Tambahkan Glow Menyala */
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.7); 
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .login-form-div {
+            /* UBAH: Abu-abu Terang -> Abu-abu Gelap */
+            background: #333; 
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #555;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+        .login-form input[type="text"], .login-form input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            background-color: #1a1a1a; /* Input background gelap */
+            color: #fff;
+        }
+        .login-form button {
+            padding: 12px 30px;
+            /* UBAH: Gradien Ungu -> Gradien Ungu Menyala */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: black; /* Teks tombol jadi hitam */
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            /* Animasi Menyala dan Bergerak (Bounce sudah ada di keyframe hubungi-admin) */
+            animation: glow-pulse 3s infinite alternate, bounce 4s infinite;
+        }
+        .login-form button:hover {
+            animation: none;
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.7);
+            background: linear-gradient(45deg, #ff66ff, #ff99ff);
+        }
+        
+        /* Konten Utama */
+        .main-content {
+            padding: 40px;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            /* UBAH: Abu-abu Terang -> Abu-abu Gelap */
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .menu button {
+            margin: 5px 10px;
+            padding: 12px 25px;
+            /* UBAH: Ungu -> Ungu Menyala */
+            background: var(--primary-color);
+            color: black; /* Teks tombol jadi hitam */
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .menu button i {
+            font-size: 16px;
+        }
+        .menu button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(255, 0, 255, 0.5);
+            background: #ff66ff;
+        }
+        .menu button.active {
+            /* UBAH: Ungu Tua -> Ungu Menyala Lebih Gelap */
+            background: var(--secondary-color);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 0, 255, 0.8);
+            border: 1px solid var(--primary-color);
+            animation: glow-pulse 2s infinite alternate;
+        }
+        .main-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            padding: 20px;
+        }
+        .main-section.show {
+            display: block;
+        }
+
+        /* Struktur Kelas */
+        .structure {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .structure-item {
+            /* UBAH: Ungu Muda -> Hitam/Abu-abu Gelap */
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            /* UBAH: Border Ungu -> Ungu Menyala */
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
+            color: #ccc;
+            /* Animasi Menyala Ringan */
+            animation: glow-pulse 7s infinite alternate;
+        }
+        .structure-item:hover {
+            /* UBAH: Ungu Muda Lebih Gelap -> Abu-abu Lebih Gelap */
+            background: #222;
+            transform: translateY(-5px);
+        }
+        .structure-item h3 {
+            color: #ff00ff;
+        } /* UBAH */
+        .structure-item strong {
+            color: #ff66ff;
+        } /* UBAH */
+        .structure-item i {
+            color: #ff00ff;
+        } /* UBAH */
+        .structure-total-students {
+            grid-column: 1 / -1;
+            /* UBAH: Ungu Muda Lebih Gelap -> Abu-abu Gelap */
+            background: #222;
+            font-size: 20px;
+            font-weight: bold;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff00ff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            /* UBAH: Border Dashed Ungu -> Ungu Menyala */
+            border: 3px dashed var(--primary-color);
+            margin-top: 20px; /* Pindah ke bawah */
+        }
+
+        /* Daftar Siswa */
+        .students-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        .student {
+            text-align: center;
+            padding: 10px;
+            /* UBAH: Ungu Muda -> Hitam/Abu-abu Gelap */
+            background: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+        .student:hover {
+            transform: scale(1.05);
+            /* UBAH: Bayangan Ungu -> Bayangan Ungu Menyala */
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
+        }
+        .student img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 5px;
+            /* UBAH: Border Ungu -> Ungu Menyala */
+            border: 3px solid var(--primary-color);
+        }
+        .student .name {
+            font-weight: bold;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff66ff;
+            margin: 0;
+            font-size: 0.9em;
+        }
+        .student .detail {
+            color: #ccc;
+            margin: 0;
+            font-size: 0.8em;
+        }
+        
+        /* Guru Pengajar */
+        .teachers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .teacher {
+            /* UBAH: Ungu Muda -> Hitam/Abu-abu Gelap */
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            /* UBAH: Border Kiri Ungu -> Ungu Menyala */
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        .teacher:hover {
+            transform: translateY(-5px);
+            /* UBAH: Bayangan Ungu -> Bayangan Ungu Menyala */
+            box-shadow: 0 8px 20px rgba(255, 0, 255, 0.5);
+        }
+        .teacher i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff00ff;
+        }
+        .teacher .name {
+            font-weight: bold;
+            font-size: 1.1em;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff66ff;
+            margin: 5px 0 0 0;
+        }
+        .teacher .title {
+            font-style: italic;
+            color: #ccc;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        
+        /* Jadwal */
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        .schedule-tab {
+            padding: 10px 20px;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            /* UBAH: Latar Abu-abu Terang -> Hitam/Abu-abu Gelap */
+            background-color: #1a1a1a; 
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .schedule-tab.active {
+            /* UBAH: Latar Ungu Tua -> Ungu Menyala */
+            background-color: var(--primary-color); 
+            color: black;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+        
+        .schedule-content {
+            /* UBAH: Border Ungu -> Ungu Menyala */
+            border: 2px solid var(--primary-color); 
+            padding: 20px;
+            border-radius: 0 10px 10px 10px; 
+            /* UBAH: Putih -> Hitam/Abu-abu Gelap */
+            background: #1a1a1a; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Kotak Tunggal untuk Jadwal */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .schedule-day-box {
+            padding: 15px;
+            border-radius: 10px;
+            /* UBAH: Gradien Ungu Muda/Putih -> Gradien Hitam/Abu-abu */
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            /* UBAH: Border Kiri Ungu -> Ungu Menyala */
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+        .schedule-day-box:hover {
+            transform: translateY(-3px);
+            /* UBAH: Gradien Biru Muda/Putih -> Gradien Hitam/Abu-abu */
+            background: linear-gradient(135deg, #333333, #1a1a1a);
+        }
+        .schedule-day-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff00ff;
+            font-size: 18px;
+            border-bottom: 1px dashed #555; /* UBAH: Garis abu-abu gelap */
+            padding-bottom: 5px;
+        }
+        .schedule-day-box p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* Pesan Anonim */
+        .anonim-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            /* UBAH: Ungu Muda -> Hitam/Abu-abu Gelap */
+            background: #1a1a1a;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+            text-align: center;
+            /* Animasi Bergerak dan Menyala (Ringan) */
+            transition: transform 0.3s ease, box-shadow 0.5s ease;
+        }
+        .anonim-wrapper:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 40px rgba(255, 0, 255, 0.6);
+        }
+
+        .anonim-wrapper h2 i {
+            /* TETAPKAN: Kuning Aksen */
+            color: var(--accent-color);
+            margin-right: 10px;
+            transform: rotate(10deg);
+            display: inline-block;
+            transition: transform 0.5s ease;
+        }
+        .anonim-wrapper h2:hover i {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .anonim-description {
+            margin-bottom: 25px;
+            color: #ccc;
+            font-style: italic;
+            border-bottom: 1px dashed #555; /* UBAH: Garis abu-abu gelap */
+            padding-bottom: 15px;
+        }
+        .anonim-form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .anonim-form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            /* UBAH: Ungu Tua -> Ungu Menyala */
+            color: #ff00ff;
+        }
+        .anonim-form-group input[type="text"], .anonim-form-group textarea {
+            width: 100%;
+            padding: 10px;
+            /* UBAH: Border Abu-abu -> Abu-abu Gelap */
+            border: 1px solid #555;
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: vertical;
+            background-color: #333;
+            color: #fff;
+        }
+        .anonim-form-group textarea {
+            min-height: 100px;
+        }
+
+        .anonim-form button {
+            width: 100%;
+            padding: 12px;
+            /* UBAH: Gradien Hijau WA -> Hijau Menyala WA */
+            background: linear-gradient(45deg, var(--whatsapp-color), #25d366);
+            color: black;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            /* Animasi Menyala Hijau */
+            animation: pulseGreen 4s infinite alternate;
+        }
+        .anonim-form button:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 5px 20px rgba(57, 255, 20, 0.7);
+            animation: none;
+        }
+
+        /* Media Sosial */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .social-card {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            /* UBAH: Latar Belakang Abu-abu Gelap */
+            background: #222; 
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Instagram */
+        #ig-card {
+            border: 2px solid var(--ig-color);
+            box-shadow: 0 0 15px rgba(228, 64, 95, 0.7);
+        }
+        #ig-card:hover {
+            background: rgba(228, 64, 95, 0.1);
+            box-shadow: 0 0 25px rgba(228, 64, 95, 1);
+        }
+        #ig-card i {
+            color: var(--ig-color);
+        }
+
+        /* TikTok */
+        #tiktok-card {
+            border: 2px solid var(--tiktok-color);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+        #tiktok-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 1);
+        }
+        #tiktok-card i {
+            color: var(--tiktok-color);
+        }
+
+        /* WhatsApp Channel */
+        #wa-card {
+            border: 2px solid var(--whatsapp-color);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.7);
+        }
+        #wa-card:hover {
+            background: rgba(57, 255, 20, 0.1);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 1);
+        }
+        #wa-card i {
+            color: var(--whatsapp-color);
+        }
+        
+        /* YouTube */
+        #yt-card {
+            /* UBAH: Ungu Tua -> Merah YouTube */
+            border: 2px solid #FF0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+        #yt-card:hover {
+            background: rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+        }
+        #yt-card i {
+            color: #FF0000;
+        }
+
+        .social-card i {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+        .social-card a {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            /* UBAH: Ungu Menyala */
+            color: #ff00ff; 
+            transition: color 0.3s;
+        }
+        .social-card a:hover {
+            color: #ff66ff;
+        }
+
+        /* --- CSS DARI HEADER.HTML (File 3) --- */
+
+        /* Header Utama (Fixed Top, Mewah Glow) */
+        .class-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            /* UBAH: Ungu Tua Gelap -> Ungu Sangat Gelap */
+            background-color: var(--color-dark); 
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            /* Shadow & Border yang Mewah */
+            box-shadow: var(--shadow-effect), 0 0 15px var(--color-tertiary);
+            border-bottom: 3px solid var(--color-secondary);
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-content-wrap {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            cursor: default;
+        }
+
+        /* Logo Image dan Animasi Glow Kuning */
+        .class-logo-unified {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 8px rgba(255, 234, 0, 0.7));
+            animation: simple-pulse 2s infinite alternate;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-area:hover .class-logo-unified {
+            transform: scale(1.05);
+            filter: drop-shadow(var(--glow-shadow));
+        }
+
+        @keyframes simple-pulse {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 234, 0, 0.5)); }
+            100% { filter: drop-shadow(0 0 10px rgba(255, 234, 0, 1)); }
+        }
+
+        /* TATA LETAK TEKS 2 BARIS */
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .major-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-transform: uppercase;
+        }
+
+        .subtitle-jurusan {
+            font-size: 0.8em;
+            color: var(--color-secondary); /* Kuning Neon */
+            font-style: italic;
+        }
+
+        /* Navigasi */
+        .class-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .class-nav li a {
+            color: var(--color-primary); 
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        /* Efek Glow pada Navigasi */
+        .class-nav li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--color-secondary);
+            box-shadow: 0 0 8px var(--color-secondary);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .class-nav li a:hover {
+            color: var(--color-secondary); 
+            background-color: rgba(153, 50, 204, 0.2); /* Latar ungu transparan saat hover */
+        }
+        
+        .class-nav li a:hover::after {
+            width: 100%;
+        }
+
+        /* Tombol Aksi (Login/Logout) */
+        .action-button {
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-button i {
+            margin-right: 0;
+        }
+
+        /* Gaya Tombol Utama (Login) */
+        .login-btn-header {
+            background-color: var(--color-secondary);
+            color: var(--color-dark);
+            box-shadow: 0 0 10px rgba(255, 234, 0, 0.5);
+        }
+
+        .login-btn-header:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--glow-shadow);
+            background-color: #ffe025;
+        }
+
+        /* BARU: Gaya Tombol Hamburger */
+        .menu-toggle {
+            display: none; /* Sembunyikan secara default di desktop */
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--color-secondary); /* Ikon kuning default */
+            transition: color 0.3s, text-shadow 0.3s, transform 0.3s;
+            /* GLOW KUNING DOMINAN */
+            text-shadow: 0 0 10px rgba(255, 234, 0, 0.9), 0 0 20px rgba(255, 234, 0, 0.6);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Header Spacer */
+        .header-spacer {
+            height: 96px;
+            display: block;
+        }
+
+        /* Utility Classes untuk Menyembunyikan/Menampilkan */
+        /* MODIFIKASI: Mengganti .hidden dengan .hidden-on-mobile dan .hidden-on-desktop */
+        .hidden { display: none !important; }
+
+        /* -------------------------------------- */
+        /* MEDIA QUERY (Responsivitas Mobile) */
+
+        @media (max-width: 768px) {
+            
+            /* Header */
+            .class-header {
+                padding: 10px 15px;
+            }
+            .class-logo-unified {
+                width: 45px;
+                height: 45px;
+                margin-right: 10px;
+            }
+            .major-name {
+                font-size: 1em;
+            }
+            .subtitle-jurusan {
+                font-size: 0.7em;
+            }
+            
+            /* Navigasi Mobile */
+            .class-nav {
+                position: absolute;
+                top: 83px; /* Di bawah header */
+                left: 0;
+                width: 100%;
+                background-color: var(--color-dark);
+                box-shadow: var(--shadow-effect);
+                /* Sembunyikan default */
+                display: none; 
+                padding: 10px 0;
+            }
+            
+            .class-nav.active {
+                display: block;
+            }
+
+            .class-nav ul {
+                flex-direction: column;
+                gap: 5px;
+                align-items: center;
+            }
+
+            .class-nav li {
+                width: 90%;
+            }
+            
+            .class-nav li a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 12px 0;
+                border-radius: 8px;
+            }
+            .class-nav li a:hover {
+                background-color: rgba(153, 50, 204, 0.4);
+            }
+            .class-nav li a::after {
+                display: none;
+            }
+
+            /* Tombol Hamburger */
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Tombol Aksi */
+            .action-button {
+                display: none; /* Sembunyikan tombol login/logout desktop di mobile nav */
+            }
+
+            /* Main Title Typing Effect */
+            #main-title-beranda.typed {
+                width: 100%;
+                font-size: 24px;
+                border-right: none;
+            }
+
+            /* Guru List 1 kolom */
+            .guru-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .guru-item {
+                flex-basis: 90%;
+            }
+            
+            /* Slideshow */
+            .slide-wrapper img {
+                height: 250px;
+            }
+            
+            /* Login Form Mobile */
+            .login-wrapper {
+                padding: 20px;
+                margin: 10px;
+            }
+            .main-content {
+                padding: 10px;
+            }
+            
+            /* Menu Login Mobile */
+            .menu button {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+            .menu button i {
+                font-size: 14px;
+            }
+
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    <header class="class-header">
+        <div class="header-content-wrap">
+            <div class="logo-area" onclick="showPage('beranda')">
+                <img src="https://i.ibb.co/L5T8c0j/rpl.png" alt="Logo RPL" class="class-logo-unified">
+                <div class="logo-text">
+                    <span class="major-name">Rekayasa Perangkat Lunak</span>
+                    <span class="subtitle-jurusan">SMKN 1 SIDOARJO</span>
+                </div>
+            </div>
+
+            <nav class="class-nav" id="main-nav">
+                <ul>
+                    <li><a href="#" onclick="showPage('beranda')"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#about" onclick="scrollToSection('about')"><i class="fas fa-info-circle"></i> Tentang Kami</a></li>
+                    <li><a href="#karya" onclick="scrollToSection('karya')"><i class="fas fa-code"></i> Karya Kami</a></li>
+                    <li><a href="#" onclick="showPage('login')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                </ul>
+            </nav>
+            
+            <div>
+                <a href="#" class="action-button login-btn-header" id="header-login-btn" onclick="showPage('login')"><i class="fas fa-sign-in-alt"></i> Login/Dashboard</a>
+                
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="header-spacer"></div>
+
+
+    <div id="halaman-beranda" class="beranda-container">
+        
+        <section class="section" style="text-align: center; background: #1a1a1a; padding: 60px 20px;">
+            <div class="kepala-konsentrasi">
+                <i class="fas fa-code icon-placeholder"></i>
+            </div>
+            <h1>SELAMAT DATANG DI <span id="main-title-beranda">KELAS X RPL 1</span></h1>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> SMKN 1 SIDOARJO</p>
+        </section>
+
+        <section class="section jurusan">
+            <h2><i class="fas fa-laptop-code"></i> Rekayasa Perangkat Lunak (RPL)</h2>
+            <div class="jurusan-container">
+                <img src="https://i.ibb.co/L5T8c0j/rpl.png" alt="Logo RPL" class="logo">
+                <div class="jurusan-info">
+                    <p>Fokus Konsentrasi Keahlian:</p>
+                    <div class="sub-title"><i class="fas fa-cogs"></i> Software Engineer</div>
+                    <div class="sub-title"><i class="fas fa-database"></i> Database Administrator</div>
+                    <div class="sub-title"><i class="fas fa-globe"></i> Web Developer</div>
+                </div>
+            </div>
+            <div class="penjelasan" style="margin-top: 30px; padding: 20px; border-radius: 10px;">
+                <p>Rekayasa Perangkat Lunak (RPL) adalah salah satu konsentrasi keahlian di bidang Teknologi Informasi dan Komunikasi yang berfokus pada pengembangan perangkat lunak, mulai dari analisis kebutuhan, perancangan, implementasi, pengujian, hingga pemeliharaan. Siswa dibekali dengan kemampuan teknis yang mendalam dalam berbagai bahasa pemrograman dan manajemen proyek, mempersiapkan mereka menjadi profesional siap kerja di industri 4.0.</p>
+            </div>
+        </section>
+        
+        <section id="about" class="section tentang-rpl">
+            <h2><i class="fas fa-info-circle"></i> Mengenal Kelas X RPL 1</h2>
+            <div class="slideshow-container">
+                <div class="slide-wrapper" id="slide-wrapper">
+                    <img src="https://plus.unsplash.com/premium_photo-1661882403999-46081e67c401?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE3fHx8ZW58MHx8fHx8" alt="Slide 1">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9491?q=80&w=3000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 2">
+                    <img src="https://images.unsplash.com/photo-1550439091-cd0ec46429a3?q=80&w=3000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 3">
+                    <img src="https://images.unsplash.com/photo-1510915228340-27237cb641a2?q=80&w=3000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 4">
+                    <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=3000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Slide 5">
+                </div>
+                <a class="prev" onclick="plusSlides(-1)"><i class="fas fa-chevron-left"></i></a>
+                <a class="next" onclick="plusSlides(1)"><i class="fas fa-chevron-right"></i></a>
+                <div class="slideshow-indicator-wrapper" id="slideshow-indicators">
+                    </div>
+            </div>
+            
+            <p>Kelas X RPL 1 adalah kelas industri yang berkolaborasi dengan beberapa perusahaan teknologi terkemuka. Kami berfokus pada penguasaan *full-stack web development* dan *mobile application development* dengan kurikulum yang diadaptasi langsung dari kebutuhan industri.</p>
+            <p><strong>Visi Kami:</strong> Menjadi kelas terbaik yang menghasilkan *Software Engineer* muda yang profesional dan berkarakter.</p>
+        </section>
+
+        <section class="section" id="teachers">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Guru Produktif Konsentrasi Keahlian</h2>
+            <p class="text-center" style="color: #ff66ff; font-weight: bold; margin-bottom: 30px;">Mereka yang berdedikasi membimbing kami menjadi pengembang profesional.</p>
+            <div class="guru-list" id="guruListBeranda">
+                </div>
+        </section>
+
+        <section class="section" id="karya">
+            <h2><i class="fas fa-code-branch"></i> Karya Terbaik Kami</h2>
+            <div class="karya">
+                <div class="gallery">
+                    </div>
+                <div class="no-karya">
+                    <p><i class="fas fa-exclamation-triangle"></i> Belum ada karya yang diunggah. Nantikan proyek hebat kami selanjutnya!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section hubungi-admin">
+            <h2><i class="fab fa-whatsapp"></i> Ada Pertanyaan? Hubungi Kami!</h2>
+            <p>Klik tombol di bawah untuk terhubung langsung dengan admin kelas melalui WhatsApp.</p>
+            <a href="#" id="wa-link-beranda" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> Chat Admin Sekarang</a>
+        </section>
+        
+    </div>
+
+    <div id="halaman-login" class="main-container hidden">
+
+        <div id="login" class="login-wrapper">
+            <h2 style="color: var(--primary-color);"><i class="fas fa-lock"></i> Akses Dashboard Kelas</h2>
+            <p id="formTitle" style="color: #ccc;">Silakan pilih peran Anda untuk mengakses konten:</p>
+
+            <div class="role-selection">
+                <div class="role-card" id="memberRoleCard" onclick="selectRole('member')">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>Member</h4>
+                    <p style="font-size: 0.8em; margin: 0;">(Siswa Kelas X RPL 1)</p>
+                </div>
+                <div class="role-card" id="visitorRoleCard" onclick="selectRole('visitor')">
+                    <i class="fas fa-eye"></i>
+                    <h4>Visitor</h4>
+                    <p style="font-size: 0.8em; margin: 0;">(Guru/Orang Tua/Umum)</p>
+                </div>
+            </div>
+
+            <div id="authFormDiv" class="login-form-div hidden">
+                <form id="loginForm">
+                    <input type="hidden" id="roleInput" name="role" value="">
+                    
+                    <div class="anonim-form-group" id="usernameGroup">
+                        <label for="username">Username (Nama Panggilan)</label>
+                        <input type="text" id="username" name="username" placeholder="Masukkan nama Anda..." required>
+                    </div>
+
+                    <div class="anonim-form-group">
+                        <label for="password">Password Akses</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password..." required>
+                    </div>
+                    
+                    <button type="submit"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+                </form>
+                <p id="passwordHint" style="font-size: 12px; margin-top: 15px; color: #6c757d;"></p>
+            </div>
+        </div>
+        
+        <div id="main-content-area" class="main-content hidden">
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+
+            <div class="menu">
+                <button id="menu-structure" onclick="showSection('structure', this)"><i class="fas fa-users"></i> Struktur Kelas</button>
+                <button id="menu-students" onclick="showSection('students', this)"><i class="fas fa-user-graduate"></i> Daftar Siswa</button>
+                <button id="menu-teachers" onclick="showSection('teachers', this)"><i class="fas fa-chalkboard-teacher"></i> Guru Pengajar</button>
+                <button id="menu-schedule" onclick="showSection('schedule', this)"><i class="fas fa-calendar-alt"></i> Jadwal</button>
+                <button id="menu-anonim" onclick="showSection('anonim', this)"><i class="fas fa-envelope-open-text"></i> Pesan Anonim</button>
+                <button id="menu-social" onclick="showSection('social', this)"><i class="fas fa-share-alt social-icon"></i> Media Sosial</button>
+                <button id="menu-kas" class="hidden" onclick="showSection('kas', this)"><i class="fas fa-wallet"></i> Status Kas</button>
+            </div>
+            
+            <div id="structure" class="main-section show">
+                <h2>Struktur Kelas</h2>
+                <div class="structure">
+                    <div class="structure-item"><i class="fas fa-crown"></i><h3>Kepala Konsentrasi Keahlian</h3><p><strong>Oong Alfa Salasa, S.Kom</strong></p></div>
+                    <div class="structure-item"><i class="fas fa-user-tie"></i><h3>Wali Kelas</h3><p><strong>Erni Setiyaningsih, S.Si</strong></p></div>
+                    <div class="structure-item"><i class="fas fa-user-friends"></i><h3>Wakil Wali Kelas</h3><p>Rizal Abdurrahman Wakhid</p></div>
+                    <div class="structure-item"><i class="fas fa-clipboard"></i><h3>Ketua Kelas</h3><p>Akhmad Roufun Aziz</p></div>
+                    <div class="structure-item"><i class="fas fa-clipboard"></i><h3>Wakil Ketua Kelas</h3><p>M.Ulil Azmi</p></div>
+                    <div class="structure-item"><i class="fas fa-clipboard"></i><h3>Sekretaris 1</h3><p>M.Riski Zamzami</p></div>
+                    <div class="structure-item"><i class="fas fa-clipboard"></i><h3>Sekretaris 2</h3><p>Shintya Nur Indah Sari</p></div>
+                    <div class="structure-item"><i class="fas fa-money-check-alt"></i><h3>Bendahara 1</h3><p>Siti Riskatul Hasanah</p></div>
+                    <div class="structure-item"><i class="fas fa-money-check-alt"></i><h3>Bendahara 2</h3><p>Laili Zahrotus Sa'diyah</p></div>
+                    <div class="structure-total-students"><i class="fas fa-users"></i> Total Siswa: 36 Orang</div>
+                </div>
+            </div>
+
+            <div id="students" class="main-section">
+                <h2>Daftar Siswa Kelas X RPL 1</h2>
+                <div class="students-list" id="studentsList">
+                    </div>
+            </div>
+            
+            <div id="teachers" class="main-section">
+                <h2>Guru Pengajar Kelas X RPL 1</h2>
+                <div class="teachers" id="teachersList">
+                    </div>
+            </div>
+            
+            <div id="schedule" class="main-section">
+                <h2>Jadwal Kelas</h2>
+                <div class="schedule-tabs">
+                    <button class="schedule-tab active" onclick="showSchedule('pelajaran', this)">Jadwal Pelajaran</button>
+                    <button class="schedule-tab" onclick="showSchedule('piket', this)">Jadwal Piket</button>
+                </div>
+                
+                <div class="schedule-content" id="schedulePelajaran">
+                    <h3>Jadwal Pelajaran</h3>
+                    <div class="schedule-grid" id="gridPelajaran">
+                        </div>
+                </div>
+                
+                <div class="schedule-content hidden" id="schedulePiket">
+                    <h3>Jadwal Piket</h3>
+                    <div class="schedule-grid" id="gridPiket">
+                        </div>
+                </div>
+            </div>
+
+            <div id="anonim" class="main-section">
+                <h2><i class="fas fa-envelope-open-text"></i> Kotak Pesan Rahasia</h2>
+                <div class="anonim-wrapper">
+                    <h2><i class="fas fa-paper-plane"></i> Kirim Pesan Anonim</h2>
+                    <p class="anonim-description">Sampaikan aspirasi, kritik, atau saran Anda secara anonim kepada pengurus kelas. Kerahasiaan Anda terjamin.</p>
+                    <form class="anonim-form" onsubmit="sendAnonimMessage(); return false;">
+                        
+                        <div class="anonim-form-group hidden">
+                            <label for="anonimPengirim">Pengirim (Opsional - Bisa dikosongi)</label>
+                            <input type="text" id="anonimPengirim" placeholder="Contoh: Siswa Peduli / Anonim">
+                        </div>
+
+                        <div class="anonim-form-group">
+                            <label for="anonimTujuan">Kepada</label>
+                            <input type="text" id="anonimTujuan" placeholder="Contoh: Wali Kelas / Bendahara / Ketua Kelas" required>
+                        </div>
+
+                        <div class="anonim-form-group">
+                            <label for="anonimPesan">Pesan Anda</label>
+                            <textarea id="anonimPesan" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                        </div>
+
+                        <button type="submit"><i class="fab fa-whatsapp"></i> Kirim ke Admin</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="social" class="main-section">
+                <h2><i class="fas fa-share-alt"></i> Media Sosial Resmi Kelas</h2>
+                <p class="text-center" style="color: #ccc;">Ikuti kami di berbagai platform untuk mendapatkan update terbaru!</p>
+                <div class="social-grid">
+                    <div class="social-card" id="ig-card">
+                        <i class="fab fa-instagram"></i>
+                        <h3>Instagram</h3>
+                        <p style="font-size: 0.9em; color: #ccc;">@xrplindustri_</p>
+                        <a href="https://www.instagram.com/xrplindustri_?igsh=MngxMnN5ZXhsZ2xm" target="_blank"><i class="fas fa-link"></i> Kunjungi</a>
+                    </div>
+                    <div class="social-card" id="tiktok-card">
+                        <i class="fab fa-tiktok"></i>
+                        <h3>TikTok</h3>
+                        <p style="font-size: 0.9em; color: #ccc;">@x.rpl.one1</p>
+                        <a href="https://www.tiktok.com/@x.rpl.one1?_r=1&_t=ZS-911PLI5Pc5y" target="_blank"><i class="fas fa-link"></i> Kunjungi</a>
+                    </div>
+                    <div class="social-card" id="wa-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp Channel</h3>
+                        <p style="font-size: 0.9em; color: #ccc;">X RPL 1 Industri</p>
+                        <a href="https://whatsapp.com/channel/0029VbAdMv8Au3aTH36CUT34" target="_blank"><i class="fas fa-link"></i> Kunjungi</a>
+                    </div>
+                    <div class="social-card" id="yt-card">
+                        <i class="fab fa-youtube"></i>
+                        <h3>YouTube</h3>
+                        <p style="font-size: 0.9em; color: #ccc;">[Coming Soon]</p>
+                        <a href="https://youtube.com/yourchannel" target="_blank"><i class="fas fa-link"></i> Kunjungi</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="kas" class="main-section">
+                <h2><i class="fas fa-wallet"></i> Status Kas Kelas</h2>
+                <p class="text-center" style="color: #ccc; font-style: italic; margin-bottom: 25px;">Informasi ini hanya dapat diakses oleh anggota kelas (Member).</p>
+                <div id="kas-content">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="footer-container">
+            
+            <div class="footer-kolom">
+                <div class="logo-area logo-jurusan">
+                    <img src="https://i.ibb.co/L5T8c0j/rpl.png" alt="Logo RPL" class="logo-rpl">
+                    <div class="logo-text teks-jurusan">
+                        <h4>X RPL 1 Industri</h4>
+                        <span class="sekolah-teks">SMKN 1 SIDOARJO</span>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">
+                    Kelas industri RPL yang berfokus pada pengembangan perangkat lunak modern.
+                </p>
+                <p>
+                    <i class="fas fa-map-marker-alt" style="color: var(--color-tertiary);"></i> Jl. Raya Janti, Sidoarjo
+                </p>
+            </div>
+            
+            <div class="footer-kolom">
+                <h4><i class="fas fa-cogs"></i> Keahlian Utama</h4>
+                <div class="keahlian-grid">
+                    <span><i class="fas fa-code"></i> Fullstack Web Dev</span>
+                    <span><i class="fab fa-android"></i> Mobile App Dev</span>
+                    <span><i class="fas fa-database"></i> Database Admin</span>
+                    <span><i class="fas fa-server"></i> Cloud Computing</span>
+                </div>
+            </div>
+
+            <div class="footer-kolom">
+                <h4><i class="fas fa-th-list"></i> Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('beranda')">Beranda</a></li>
+                    <li><a href="#about" onclick="scrollToSection('about')">Tentang Kami</a></li>
+                    <li><a href="#karya" onclick="scrollToSection('karya')">Karya Siswa</a></li>
+                    <li><a href="#" onclick="showPage('login')">Dashboard Kelas</a></li>
+                    <li><a href="#" id="wa-link-footer" target="_blank">Hubungi Admin</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-kolom">
+                <h4><i class="fas fa-chart-line"></i> Info Dashboard</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('login'); setRole('member')">Akses Member</a></li>
+                    <li><a href="#" onclick="showPage('login'); setRole('visitor')">Akses Visitor</a></li>
+                    <li><a href="#" onclick="showPage('login'); showSection('schedule')">Jadwal Kelas</a></li>
+                    <li><a href="#" onclick="showPage('login'); showSection('anonim')">Pesan Rahasia</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-kolom">
+                <h4><i class="fas fa-share-alt"></i> Ikuti Kami</h4>
+                <div class="sosial-media">
+                    <a href="https://whatsapp.com/channel/0029VbAdMv8Au3aTH36CUT34" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a> 
+                    <a href="https://www.instagram.com/xrplindustri_?igsh=MngxMnN5ZXhsZ2xm" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@x.rpl.one1?_r=1&_t=ZS-911PLI5Pc5y" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://youtube.com/yourchannel" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="hak-cipta">
+            <p>&copy; 2024 X RPL 1 Industri. Dibuat oleh Rizal A. Wakhid & Tim. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+    // --- DATA STATIS ---
+    const MEMBER_PASSWORD = 'rpl1jaya';
+    const VISITOR_PASSWORD = 'visitor123';
+    const WA_ADMIN_NUMBER = '6283194798255'; 
+
+    // 36 Nama Siswa yang diizinkan untuk akses Member
+    const MEMBER_ACCESS_NAMES_LIST = [
+        "aziz", "ulil", "azam", "risma", "arini", "kaisar", "mirza", "mela", "halilintar", "huda", "zakaria", "fajriel", "septian", "kukuh", "hanan", "abyan", "desvita", "iksan", "raihan", "valent", "riska", "reva", "zaeni", "azqal", "mulki", "said", "ika", "widya", "laili", "goldie", "reyhan", "shintya", "haidar", "vidic", "rizal", "zaima"
+    ];
+
+    const STUDENTS_DATA = MEMBER_ACCESS_NAMES_LIST.map((name, index) => ({
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        absen: index + 1,
+        // UBAH: Warna placeholder agar sesuai tema gelap
+        img: `https://via.placeholder.com/80/ff00ff/000000?text=${name.charAt(0).toUpperCase()}`
+    }));
+
+    const TEACHERS_DATA = [
+        { name: 'Pak Oong', title: 'Kepala KK', icon: 'fas fa-graduation-cap' },
+        { name: 'Bu Erni', title: 'Wali Kelas', icon: 'fas fa-user-tie' },
+        { name: 'Pak Budi', title: 'Matematika', icon: 'fas fa-calculator' },
+        { name: 'Bu Dewi', title: 'Bhs Indonesia', icon: 'fas fa-book-open' },
+        { name: 'Pak Candra', title: 'Bhs Inggris', icon: 'fas fa-language' },
+        { name: 'Bu Siti', title: 'Pendidikan Agama', icon: 'fas fa-quran' },
+        { name: 'Pak Yuda', title: 'Pendidikan Pancasila', icon: 'fas fa-balance-scale' }
+    ];
+
+    // Data Jadwal Pelajaran dan Piket
+    const SCHEDULE_DATA = {
+        pelajaran: {
+            Senin: ['Bhs Inggris', 'Pancasila', 'RPL Produktif', 'RPL Produktif'],
+            Selasa: ['Matematika', 'Matematika', 'Bhs Indonesia', 'Pendidikan Agama'],
+            Rabu: ['RPL Produktif', 'RPL Produktif', 'Fisika', 'Fisika'],
+            Kamis: ['Sejarah', 'PKK', 'PKK', 'Penjaskes'],
+            Jumat: ['P5', 'P5', 'P5']
+        },
+        piket: {
+            Senin: ['Akhmad', 'Ulil', 'Azam', 'Risma', 'Arini'],
+            Selasa: ['Kaisar', 'Mirza', 'Mela', 'Halilintar', 'Huda'],
+            Rabu: ['Zakaria', 'Fajriel', 'Septian', 'Kukuh', 'Hanan'],
+            Kamis: ['Abyan', 'Desvita', 'Iksan', 'Raihan', 'Valent'],
+            Jumat: ['Riska', 'Reva', 'Zaeni', 'Azqal', 'Mulki', 'Said']
+        }
+    };
+    
+    // Data Kas (Contoh, hanya untuk Member)
+    const KAS_DATA = {
+        total_siswa: 36,
+        iuran_per_minggu: 5000,
+        minggu_ke: 10,
+        total_kas_terkumpul: 1200000,
+        pengeluaran: 350000,
+        saldo_saat_ini: 850000,
+        // Contoh detail per siswa (hanya untuk Member)
+        detail_siswa: [
+            { name: "Akhmad Roufun Aziz", status: "Lunas", tunggakan: 0 },
+            { name: "M.Ulil Azmi", status: "Tunggak 1 Minggu", tunggakan: 5000 },
+            { name: "Siti Riskatul Hasanah", status: "Lunas", tunggakan: 0 },
+            // ... siswa lainnya
+        ]
+    }
+
+
+    // --- Variabel Global & DOM Elements ---
+    let currentUserRole = null;
+    
+    // Elemen Halaman
+    const halamanBeranda = document.getElementById('halaman-beranda');
+    const halamanLogin = document.getElementById('halaman-login');
+
+    // Elemen Login
+    const loginForm = document.getElementById('loginForm');
+    const loginDiv = document.getElementById('login');
+    const mainContentArea = document.getElementById('main-content-area');
+    const authFormDiv = document.getElementById('authFormDiv');
+    const memberRoleCard = document.getElementById('memberRoleCard');
+    const visitorRoleCard = document.getElementById('visitorRoleCard');
+    const roleInput = document.getElementById('roleInput');
+    const formTitle = document.getElementById('formTitle');
+    const passwordHint = document.getElementById('passwordHint');
+
+    // Elemen Beranda
+    const mainTitleElementBeranda = document.getElementById('main-title-beranda');
+    const originalTitleText = mainTitleElementBeranda.textContent;
+    const sectionsBeranda = document.querySelectorAll('#halaman-beranda .section');
+    const slideWrapper = document.getElementById('slide-wrapper');
+    const slideshowIndicatorsWrapper = document.getElementById('slideshow-indicators');
+    let slides = []; // Akan diisi di DOMContentLoaded
+    let totalSlides = 0;
+    let slideIndex = 1;
+
+
+    // --- FUNGSI NAVIGASI Halaman UTAMA (MODIFIKASI: Transisi) ---
+    function showPage(pageId) {
+        const pageIn = pageId === 'beranda' ? halamanBeranda : halamanLogin;
+        const pageOut = pageId === 'beranda' ? halamanLogin : halamanBeranda;
+
+        // 1. Jika halaman saat ini aktif, terapkan transisi keluar
+        if (!pageOut.classList.contains('hidden')) {
+            pageOut.classList.add('page-transition-out');
+        }
+
+        // Atur penundaan agar transisi CSS berjalan (~500ms)
+        setTimeout(() => {
+            // 2. Sembunyikan halaman lama sepenuhnya
+            if (pageOut && !pageOut.classList.contains('hidden')) {
+                pageOut.classList.add('hidden');
+                pageOut.classList.remove('page-transition-out');
+            }
+
+            // 3. Tampilkan halaman tujuan
+            pageIn.classList.remove('hidden');
+            // Pastikan halaman baru tidak memiliki kelas transisi keluar (untuk transisi masuk)
+            pageIn.classList.remove('page-transition-out');
+            
+            // Lakukan reset/inisialisasi konten spesifik
+            if (pageId === 'beranda') {
+                // Re-observe sections for fade-in effect on scroll
+                sectionsBeranda.forEach(section => {
+                    sectionObserver.observe(section);
+                });
+            } else if (pageId === 'login') {
+                // Reset Login page appearance
+                loginDiv.classList.remove('hidden');
+                mainContentArea.classList.add('hidden');
+                authFormDiv.classList.add('hidden');
+                memberRoleCard.classList.remove('active');
+                visitorRoleCard.classList.remove('active');
+                formTitle.textContent = 'Silakan pilih peran Anda untuk mengakses konten:';
+                passwordHint.textContent = '';
+            }
+        }, 500);
+    }
+    window.showPage = showPage;
+    
+    // --- FUNGSI NAVIGASI ANCHOR (UNTUK BERANDA) ---
+    function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            // Tutup menu mobile jika terbuka
+            document.getElementById('main-nav').classList.remove('active');
+            // Tambahkan sedikit offset untuk header fixed
+            const headerHeight = document.querySelector('.class-header').offsetHeight;
+            const elementPosition = section.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        }
+    }
+    window.scrollToSection = scrollToSection;
+
+
+    // --- FUNGSI LOGIN / DASHBOARD ---
+
+    // 1. Pilih Peran
+    function selectRole(role) {
+        // Reset state
+        memberRoleCard.classList.remove('active');
+        visitorRoleCard.classList.remove('active');
+        authFormDiv.classList.remove('hidden');
+        passwordHint.textContent = '';
+        document.getElementById('usernameGroup').classList.remove('hidden');
+
+        if (role === 'member') {
+            memberRoleCard.classList.add('active');
+            roleInput.value = 'member';
+            formTitle.textContent = 'Akses Member (Siswa):';
+            document.getElementById('username').placeholder = 'Nama Anda (Cek daftar absen)';
+            passwordHint.textContent = `Password Member: ${MEMBER_PASSWORD}`;
+        } else if (role === 'visitor') {
+            visitorRoleCard.classList.add('active');
+            roleInput.value = 'visitor';
+            formTitle.textContent = 'Akses Visitor (Umum):';
+            document.getElementById('username').placeholder = 'Nama Panggilan Anda (Opsional)';
+            document.getElementById('usernameGroup').classList.add('hidden');
+            passwordHint.textContent = `Password Visitor: ${VISITOR_PASSWORD}`;
+        }
+    }
+    window.selectRole = selectRole;
+    
+    // 2. Set Role Langsung dari Footer/Nav
+    function setRole(role) {
+        showPage('login'); // Pindah ke halaman login
+        setTimeout(() => { // Beri jeda untuk transisi
+            selectRole(role);
+        }, 600);
+    }
+    window.setRole = setRole;
+
+    // 3. Update Tampilan Dashboard berdasarkan Role
+    function updateKasView(role) {
+        const menuKas = document.getElementById('menu-kas');
+        if (role === 'member') {
+            menuKas.classList.remove('hidden');
+            generateKasContent(true);
+        } else {
+            menuKas.classList.add('hidden');
+            generateKasContent(false);
+        }
+    }
+
+    // 4. Proses Login
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const role = roleInput.value;
+        const username = document.getElementById('username').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        let isAuthenticated = false;
+
+        if (role === 'member') {
+            const isValidMember = MEMBER_ACCESS_NAMES_LIST.map(name => name.toLowerCase()).includes(username);
+            if (isValidMember && password === MEMBER_PASSWORD) {
+                isAuthenticated = true;
+                currentUserRole = 'member';
+            }
+        } else if (role === 'visitor') {
+            if (password === VISITOR_PASSWORD) {
+                isAuthenticated = true;
+                currentUserRole = 'visitor';
+            }
+        }
+
+        if (isAuthenticated) {
+            loginDiv.classList.add('hidden');
+            mainContentArea.classList.remove('hidden');
+            updateKasView(currentUserRole);
+            showSection('structure', document.getElementById('menu-structure')); // Tampilkan Struktur Kelas dengan indikator aktif
+        } else {
+            let msg = 'Login Gagal! Cek kembali username dan password.';
+            if (role === 'member') {
+                msg += ` Maaf, Nama Anda tidak terdeteksi dalam daftar registrasi siswa yang valid atau Password salah. Password adalah ${MEMBER_PASSWORD}.`;
+            } else if (role === 'visitor') {
+                msg += ` Pastikan Password adalah ${VISITOR_PASSWORD}.`;
+            }
+            alert(msg);
+        }
+    });
+
+    // --- Fungsi Logout ---
+    function logout() {
+        currentUserRole = null;
+        showPage('beranda');
+    }
+    window.logout = logout;
+
+    // --- Fungsi Menu dan Seksi (MODIFIKASI: Tambah Indikator Aktif) ---
+    function showSection(sectionId, element) {
+        const sections = document.querySelectorAll('#halaman-login .main-section');
+        sections.forEach(section => section.classList.remove('show'));
+
+        // Hapus kelas 'active' dari semua tombol menu
+        const menuButtons = document.querySelectorAll('.menu button');
+        menuButtons.forEach(btn => btn.classList.remove('active'));
+
+        // Tambahkan kelas 'active' pada tombol yang ditekan
+        if (element) {
+            element.classList.add('active');
+        }
+
+        document.getElementById(sectionId).classList.add('show');
+
+        if (sectionId === 'schedule') {
+            // Tampilkan tab Pelajaran secara default
+            showSchedule('pelajaran', document.querySelector('#schedule .schedule-tab:nth-child(1)'));
+        }
+    }
+    window.showSection = showSection;
+    
+    // --- Fungsi Tab Jadwal ---
+    function showSchedule(type, element) {
+        document.querySelectorAll('.schedule-tab').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.schedule-content').forEach(content => content.classList.add('hidden'));
+
+        element.classList.add('active');
+        document.getElementById(`schedule${type.charAt(0).toUpperCase() + type.slice(1)}`).classList.remove('hidden');
+    }
+    window.showSchedule = showSchedule;
+
+    // --- Fungsi Pesan Anonim ---
+    function sendAnonimMessage() {
+        const pengirim = document.getElementById('anonimPengirim').value.trim() || 'Anonim';
+        const tujuan = document.getElementById('anonimTujuan').value.trim();
+        const pesan = document.getElementById('anonimPesan').value.trim();
+
+        if (!tujuan || !pesan) {
+            alert('Kolom "Kepada" dan "Pesan" harus diisi!');
+            return;
+        }
+
+        const waText = `*KOTAK PESAN RAHASIA KELAS XRPL ONE*%0A%0A` +
+                       `*Dari*: ${pengirim}%0A` +
+                       `*Kepada*: ${tujuan}%0A%0A` +
+                       `*Pesan*: %0A${pesan}%0A%0A` +
+                       `_Ini adalah pesan anonim yang dikirim melalui Dashboard Kelas._`;
+
+        const waUrl = `https://wa.me/${WA_ADMIN_NUMBER}?text=${waText}`;
+        
+        window.open(waUrl, '_blank');
+        
+        // Reset form setelah mengirim
+        document.getElementById('anonimPengirim').value = '';
+        document.getElementById('anonimTujuan').value = '';
+        document.getElementById('anonimPesan').value = '';
+    }
+    window.sendAnonimMessage = sendAnonimMessage;
+
+
+    // --- FUNGSI GENERATE KONTEN DINAMIS ---
+
+    // 1. Generate Guru Beranda
+    function generateGuruBeranda() {
+        const guruListDiv = document.getElementById('guruListBeranda');
+        guruListDiv.innerHTML = TEACHERS_DATA.filter(t => t.title === 'Kepala KK' || t.title === 'Wali Kelas').map(teacher => `
+            <div class="guru-item">
+                <p class="nama">${teacher.name}</p>
+                <p class="mapel">${teacher.title}</p>
+            </div>
+        `).join('');
+    }
+
+    // 2. Generate Daftar Siswa (Dashboard)
+    function generateStudents() {
+        const studentsListDiv = document.getElementById('studentsList');
+        studentsListDiv.innerHTML = STUDENTS_DATA.map(student => `
+            <div class="student">
+                <img src="${student.img}" alt="${student.name}">
+                <p class="name"><strong>${student.name}</strong></p>
+                <p class="detail">Absen: ${student.absen}</p>
+            </div>
+        `).join('');
+    }
+
+    // 3. Generate Daftar Guru (Dashboard)
+    function generateTeachers() {
+        const teachersListDiv = document.getElementById('teachersList');
+        teachersListDiv.innerHTML = TEACHERS_DATA.map(teacher => `
+            <div class="teacher">
+                <i class="${teacher.icon}"></i>
+                <p class="name">${teacher.name}</p>
+                <p class="title">${teacher.title}</p>
+            </div>
+        `).join('');
+    }
+    
+    // 4. Generate Jadwal
+    function generateSchedule() {
+        // Jadwal Pelajaran (Kotak Tunggal)
+        const gridPelajaran = document.getElementById('gridPelajaran');
+        let htmlPelajaran = '';
+        const daysPelajaran = Object.keys(SCHEDULE_DATA.pelajaran);
+        daysPelajaran.forEach(day => {
+            const lessons = SCHEDULE_DATA.pelajaran[day].join(', '); // Gabungkan semua mapel
+            htmlPelajaran += `
+                <div class="schedule-day-box">
+                    <h4><i class="fas fa-calendar-day"></i> ${day}</h4>
+                    <p><strong>Mata Pelajaran:</strong> ${lessons}</p>
+                </div>
+            `;
+        });
+        gridPelajaran.innerHTML = htmlPelajaran;
+
+        // Jadwal Piket (Kotak Tunggal)
+        const gridPiket = document.getElementById('gridPiket');
+        let htmlPiket = '';
+        const daysPiket = Object.keys(SCHEDULE_DATA.piket);
+        daysPiket.forEach(day => {
+            const members = SCHEDULE_DATA.piket[day].join(', ');
+            htmlPiket += `
+                <div class="schedule-day-box">
+                    <h4><i class="fas fa-broom"></i> ${day}</h4>
+                    <p><strong>Anggota Piket:</strong> ${members}</p>
+                </div>
+            `;
+        });
+        gridPiket.innerHTML = htmlPiket;
+    }
+    
+    // 5. Generate Status Kas
+    function generateKasContent(isMember) {
+        const kasContentDiv = document.getElementById('kas-content');
+        let html = '';
+        
+        if (isMember) {
+            const totalLunas = KAS_DATA.detail_siswa.filter(s => s.status === 'Lunas').length;
+            const totalTunggak = KAS_DATA.total_siswa - totalLunas;
+            
+            html = `
+                <div class="structure" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="structure-item" style="border-color: #ff66ff;"><i class="fas fa-money-bill-wave"></i><h3>Saldo Kas Saat Ini</h3><p><strong>Rp ${KAS_DATA.saldo_saat_ini.toLocaleString('id-ID')}</strong></p></div>
+                    <div class="structure-item" style="border-color: #ff66ff;"><i class="fas fa-calendar-check"></i><h3>Terkumpul s/d Minggu Ke</h3><p><strong>${KAS_DATA.minggu_ke}</strong></p></div>
+                    <div class="structure-item" style="border-color: #25d366;"><i class="fas fa-check-circle"></i><h3>Siswa Lunas</h3><p><strong>${totalLunas} dari ${KAS_DATA.total_siswa}</strong></p></div>
+                    <div class="structure-item" style="border-color: #dc3545;"><i class="fas fa-times-circle"></i><h3>Siswa Menunggak</h3><p><strong>${totalTunggak} dari ${KAS_DATA.total_siswa}</strong></p></div>
+                </div>
+                
+                <h3 style="margin-top: 40px; text-align: left; color: #ff00ff;"><i class="fas fa-list"></i> Detail Status Per Siswa:</h3>
+                <div class="students-list" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            `;
+            
+            KAS_DATA.detail_siswa.forEach(student => {
+                const color = student.tunggakan > 0 ? '#dc3545' : '#25d366';
+                const icon = student.tunggakan > 0 ? 'fas fa-exclamation-triangle' : 'fas fa-thumbs-up';
+                html += `
+                    <div class="student" style="text-align: left; border: 1px solid ${color};">
+                        <p class="name" style="color: ${color};">${student.name}</p>
+                        <p class="detail" style="margin-top: 5px;"><i class="${icon}"></i> Status: <strong>${student.status}</strong></p>
+                    </div>
+                `;
+            });
+            
+            html += `</div>`;
+            
+        } else {
+            // Konten untuk Visitor
+             html = `
+                <div class="anonim-wrapper" style="box-shadow: 0 0 15px rgba(255, 234, 0, 0.7);">
+                    <h3 style="color: var(--color-secondary);"><i class="fas fa-hand-paper"></i> Akses Terbatas</h3>
+                    <p style="color: #ccc;">Informasi Status Kas Kelas hanya dapat dilihat oleh *Member* (Siswa Kelas X RPL 1) untuk menjaga privasi data keuangan.</p>
+                    <p style="color: #ff00ff; font-weight: bold;">Silakan Login sebagai Member untuk melihat detail status kas.</p>
+                </div>
+            `;
+        }
+        
+        kasContentDiv.innerHTML = html;
+    }
+
+
+    // --- FUNGSI SLIDESHOW ---
+    function showSlides(n) {
+        let i;
+        
+        // Pastikan slides sudah terisi
+        if (slides.length === 0) return;
+        
+        if (n > totalSlides) { slideIndex = 1 }
+        if (n < 1) { slideIndex = totalSlides }
+        
+        // Hitung posisi slide
+        const offset = -(slideIndex - 1) * 20; // 20% per slide
+        slideWrapper.style.transform = `translateX(${offset}%)`;
+
+        // Update indicators
+        const indicators = document.querySelectorAll('.slideshow-indicator');
+        for (i = 0; i < indicators.length; i++) {
+            indicators[i].classList.remove('active');
+            slides[i].classList.remove('active-slide');
+        }
+        indicators[slideIndex-1].classList.add('active');
+        slides[slideIndex-1].classList.add('active-slide');
+    }
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlides(slideIndex = n);
+    }
+
+    function createIndicators() {
+        slides = document.querySelectorAll('#slide-wrapper img');
+        totalSlides = slides.length;
+        slideshowIndicatorsWrapper.innerHTML = ''; // Kosongkan
+        
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.createElement('span');
+            indicator.classList.add('slideshow-indicator');
+            indicator.onclick = () => currentSlide(i + 1);
+            slideshowIndicatorsWrapper.appendChild(indicator);
+        }
+        showSlides(slideIndex); // Tampilkan slide pertama
+    }
+
+    // --- Observer untuk Animasi Fade-in on Scroll ---
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in-on-scroll');
+                observer.unobserve(entry.target); // Stop observing once it's visible
+            }
+        });
+    }, {
+        threshold: 0.1, // Mulai tampil saat 10% bagian section terlihat
+    });
+
+
+    // --- Efek Mengetik Otomatis (Typing Effect) ---
+    function typeWriter(element, text) {
+        let i = 0;
+        element.textContent = '';
+        element.classList.remove('typed');
+        
+        const speed = 70; // Kecepatan mengetik
+        const type = () => {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else {
+                element.classList.add('typed');
+            }
+        };
+        setTimeout(type, 500); // Mulai mengetik setelah jeda
+    }
+
+
+    // --- EVENT LISTENER DOM CONTENT LOADED ---
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // Inisialisasi Konten Dinamis
+        generateGuruBeranda();
+        generateStudents();
+        generateTeachers();
+        generateSchedule();
+        
+        // Inisialisasi Tombol WA
+        document.getElementById('wa-link-beranda').href = `https://wa.me/${WA_ADMIN_NUMBER}?text=Halo%20Admin%20X%20RPL%201,%20saya%20memiliki%20pertanyaan%20tentang...`;
+        document.getElementById('wa-link-footer').href = `https://wa.me/${WA_ADMIN_NUMBER}?text=Halo%20Admin%20X%20RPL%201,%20saya%20memiliki%20pertanyaan%20tentang...`;
+
+
+        // Inisialisasi Animasi Typing Effect
+        typeWriter(mainTitleElementBeranda, originalTitleText);
+
+        // Terapkan Observer ke semua section di halaman beranda
+        sectionsBeranda.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Inisialisasi Slideshow
+        createIndicators();
+        
+        // Inisialisasi Hamburger Menu
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+        
+    });
+
+    </script>
+</body>
+</html>

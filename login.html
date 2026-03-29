@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Adaptive Minimalist Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================== */
+        /* VARIABEL TEMA ADAPTIF (Mengambil dari joked.html) */
+        /* ================================== */
+        :root {
+            /* Light Mode Defaults (Sesuai joked.html) */
+            --primary-color: #007BFF;
+            --bg-page: #f9f9f9;
+            --bg-card: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --shadow-base: rgba(0, 0, 0, 0.1);
+            --border-color: #e0e0e0;
+            --input-bg: #f5f5f5;
+        }
+
+        /* ------------------------------------------- */
+        /* --- ATURAN TEMA DARK MODE (Adaptive) --- */
+        /* Jika class 'dark-mode-active' ada pada tag <body> */
+        /* ------------------------------------------- */
+        body.dark-mode-active {
+            --primary-color: #00AFFF; /* Biru Neon untuk Dark Mode */
+            --bg-page: #0d1117;
+            --bg-card: #1f2a37;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --shadow-base: rgba(0, 0, 0, 0.7);
+            --border-color: #30363d;
+            --input-bg: #27303a;
+        }
+
+        /* ================================== */
+        /* CSS UTAMA */
+        /* ================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.4s ease-in-out; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ------------------------------------------- */
+        /* --- LOGIN POP-UP MINIMALIS PRO --- */
+        /* ------------------------------------------- */
+
+        .login-overlay-dynamic {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.2); /* Lebih transparan di L.Mode */
+            backdrop-filter: blur(12px); /* Blur yang kuat dan profesional */
+            display: none; justify-content: center; align-items: center; z-index: 9999;
+        }
+        
+        body.dark-mode-active .login-overlay-dynamic {
+             background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .login-card-dynamic {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 16px;
+            width: 90%; max-width: 380px; padding: 40px;
+            position: relative;
+            box-shadow: 0 10px 40px var(--shadow-base); /* Shadow halus */
+            border: 1px solid var(--border-color);
+            
+            /* Animasi Muncul (Slide & Fade) */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInFade 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        
+        @keyframes slideInFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tombol Tutup */
+        .close-btn {
+            position: absolute; top: 15px; right: 20px; font-size: 28px; background: none; border: none;
+            color: var(--text-muted); cursor: pointer; z-index: 10;
+        }
+        .close-btn:hover { color: var(--primary-color); }
+
+        /* Header & Icon Bergerak */
+        .login-header-dynamic { text-align: center; margin-bottom: 30px; }
+        .login-header-dynamic i {
+            font-size: 45px; color: var(--primary-color); margin-bottom: 10px;
+            /* Animasi Mengambang */
+            animation: iconFloat 4s ease-in-out infinite alternate; 
+        }
+        @keyframes iconFloat { to { transform: translateY(-5px); } }
+        .login-header-dynamic h3 { font-weight: 800; color: var(--text-main); margin-bottom: 5px; }
+        .login-header-dynamic p { font-size: 0.85em; color: var(--text-muted); }
+
+        /* Pilihan Peran (Segmented Control - SANGAT RAPI) */
+        .role-selection-tabs {
+            display: flex; border: 1px solid var(--border-color); border-radius: 8px;
+            overflow: hidden; margin-bottom: 30px; background-color: var(--input-bg);
+            padding: 2px; /* Padding di dalam kotaksegmented */
+        }
+        .role-selection-tabs input { display: none; }
+        .role-label {
+            flex: 1; text-align: center; padding: 10px 0; cursor: pointer;
+            font-weight: 600; font-size: 0.9em; color: var(--text-muted);
+            border-radius: 6px; /* Sudut halus di dalam segmen */
+        }
+
+        /* Efek Saat Dipilih */
+        .role-selection-tabs input:checked + .role-label {
+            background-color: var(--primary-color);
+            color: var(--bg-card); 
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+            font-weight: 700;
+        }
+
+        /* Input Minimalis */
+        .input-group-stack { margin-bottom: 20px; }
+        .input-group-stack input {
+            width: 100%; padding: 14px 12px; border: 1px solid var(--border-color);
+            border-radius: 8px; background-color: var(--input-bg); color: var(--text-main);
+            outline: none; font-size: 16px;
+        }
+        .input-group-stack input:focus {
+            border-color: var(--primary-color); 
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        /* Tombol Submit */
+        .submit-btn-ultimate {
+            width: 100%; padding: 16px; border: none; border-radius: 8px;
+            background: var(--primary-color);
+            color: white; font-weight: 700; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+            text-transform: uppercase;
+        }
+        .submit-btn-ultimate:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5); }
+
+        /* ------------------------------------------- */
+        /* --- DARK MODE SPESIFIK: GLOW ANIMASI --- */
+        /* ------------------------------------------- */
+        
+        body.dark-mode-active .login-card-dynamic {
+            box-shadow: 0 10px 40px var(--shadow-base), 0 0 15px rgba(0, 175, 255, 0.1); 
+            overflow: hidden; 
+        }
+
+        /* Glow Berjalan di Dark Mode */
+        body.dark-mode-active .login-card-dynamic::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: -100px; width: 400%; height: 400%;
+            /* Garis cahaya berulang untuk efek futuristik */
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 175, 255, 0.0) 0%,
+                rgba(0, 175, 255, 0.07) 10px,
+                rgba(0, 175, 255, 0.0) 20px
+            );
+            z-index: 1; 
+            filter: blur(15px); 
+            opacity: 0.6;
+            /* Animasi Bergerak di Latar Belakang */
+            animation: lineMove 10s linear infinite; 
+        }
+        @keyframes lineMove { to { transform: translateX(50px) translateY(50px); } }
+
+        /* Pastikan konten utama di atas glow */
+        .login-card-dynamic > * {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* SIMULASI BUTTON TRIGGER (Dianggap sudah ada di joked.html) */
+        .dummy-trigger-btn {
+            padding: 12px 25px; background-color: #ff9800; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+        }
+    </style>
+</head>
+<body id="main-body" class="light-mode-active"> 
+    <button class="dummy-trigger-btn" onclick="showLogin()">KLIK UNTUK LOGIN</button>
+    
+    <div id="loginOverlay" class="login-overlay-dynamic">
+        
+        <div class="login-card-dynamic">
+            
+            <button class="close-btn" onclick="hideLogin()">&times;</button>
+            
+            <div class="login-header-dynamic">
+                <i class="fas fa-fingerprint"></i>
+                <h3>AUTHORIZATION REQUIRED</h3>
+                <p>Verifikasi kredensial untuk mengakses panel admin.</p>
+            </div>
+            
+            <div class="role-selection-tabs">
+                <input type="radio" id="roleAdmin" name="loginRole" value="admin" checked>
+                <label for="roleAdmin" class="role-label">
+                    <i class="fas fa-user-shield"></i> Admin
+                </label>
+                
+                <input type="radio" id="rolePartner" name="loginRole" value="partner">
+                <label for="rolePartner" class="role-label">
+                    <i class="fas fa-briefcase"></i> Klien
+                </label>
+            </div>
+            
+            <form class="login-form-body">
+                <div class="input-group-stack">
+                    <input type="text" placeholder="Username / Email" required>
+                </div>
+                <div class="input-group-stack">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="submit-btn-ultimate">
+                    <i class="fas fa-sign-in-alt"></i> MASUK
+                </button>
+            </form>
+            
+            <div class="login-footer-aura" style="text-align: center; margin-top: 20px;">
+                <a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.8em; font-weight: 500;">Lupa Password?</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginCard = document.querySelector('.login-card-dynamic');
+        
+        // Fungsi untuk menampilkan Pop-up (Ganti ini dengan event listener di tombol navbar Anda)
+        function showLogin() {
+            // Re-trigger animasi muncul
+            loginCard.style.animation = 'none';
+            void loginCard.offsetWidth; 
+            loginCard.style.animation = 'slideInFade 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards'; 
+            
+            loginOverlay.style.display = 'flex';
+        }
+
+        // Fungsi untuk menyembunyikan Pop-up
+        function hideLogin() {
+            loginOverlay.style.display = 'none';
+        }
+        
+        // Menutup pop-up saat mengklik di luar kotak login
+        loginOverlay.addEventListener('click', function(e) {
+            if (e.target.id === 'loginOverlay') {
+                hideLogin();
+            }
+        });
+        
+        // Catatan: Adaptasi mode gelap terjadi secara otomatis melalui CSS
+        // berdasarkan class 'dark-mode-active' yang ada pada tag <body>.
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinding Motivasi X RPL - CP Dark Glow</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+
+        /* Skema Warna Mewah Glow (Ungu, Putih, Kuning) */
+:root {
+    --color-dark: #1E0A3C;      /* Dominasi Utama: Ungu Sangat Gelap (Mewah) */
+    --color-primary: #FAFAFA;   /* Teks Utama: Putih Bersih */
+    --color-secondary: #FFEA00; /* Aksen & Glow: Kuning Neon/Electric Yellow */
+    --color-tertiary: #9932CC;   /* Aksen Sekunder: Ungu Terang */
+    --glow-shadow: 0 0 15px rgba(255, 234, 0, 0.8), 0 0 25px rgba(255, 234, 0, 0.5); /* Efek Glow Kuning */
+    --shadow-effect: 0 5px 20px rgba(0, 0, 0, 0.7); /* Shadow Kuat untuk Kedalaman */
+}
+        
+        /* Menggunakan font Inter (standar modern) & Source Code Pro untuk quote */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Source+Code+Pro:wght@300;700&display=swap');
+        
+        /* --- Base Styles (Dari cp.html) --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Dark Blue/Purple Background */
+            color: #e0e0e0; /* Light Gray Text */
+            overflow-x: hidden; 
+            min-height: 100vh;
+        }
+        
+        /* Scrollbar Custom Dark */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #7f00ff; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background-color: #2c2c43; }
+
+        /* Gaya Khusus untuk Kotak Interaktif (Dari cp.html) */
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            background-color: #2c2c43; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transform: translateY(0);
+            border: 2px solid transparent;
+            break-inside: avoid;
+        }
+        .interactive-card:hover {
+            /* Warna glow acak dari JS akan disuntikkan di sini */
+            box-shadow: 0 0 15px var(--card-shadow-color-main, rgba(127, 0, 255, 0.7)), 0 0 5px rgba(255, 255, 255, 0.2); 
+            transform: translateY(-5px);
+            border-color: var(--card-shadow-color-main, #7f00ff);
+        }
+        
+        /* Custom Text Color Glow */
+        .text-glow-purple {
+            color: #7f00ff;
+            text-shadow: 0 0 5px rgba(127, 0, 255, 0.5);
+        }
+        .text-glow-yellow {
+            color: #ffc107;
+            text-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+        }
+
+        /* Header Dark */
+        header {
+            background-color: #2c2c43;
+            border-bottom: 3px solid #7f00ff;
+        }
+        
+        /* --- Quote Card Customization --- */
+        .quote-card blockquote {
+            font-family: 'Source Code Pro', monospace;
+            quotes: none;
+            font-size: 1.15rem; 
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        .quote-card blockquote::before {
+            content: none !important;
+        }
+
+        /* Styling Tanda Kutip Ganda Kustom */
+        .quote-card blockquote p::before,
+        .quote-card blockquote p::after {
+            content: '"';
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #ffc107; 
+            text-shadow: 0 0 3px rgba(255, 193, 7, 0.6);
+        }
+        .quote-card blockquote p::before { margin-right: 3px; }
+        .quote-card blockquote p::after { margin-left: 3px; }
+
+
+        /* FAB Styling */
+        .fab {
+            background-color: #ffc107;
+            color: #1a1a2e;
+            box-shadow: 0 0 15px #ffc107;
+            border: 3px solid #7f00ff;
+        }
+        .fab:hover {
+            background-color: #7f00ff;
+            color: #e0e0e0;
+            box-shadow: 0 0 25px #7f00ff, 0 0 40px rgba(127, 0, 255, 0.7);
+            border-color: #ffc107;
+        }
+
+        /* Modal Styling */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+        .modal-content {
+            background-color: #2c2c43;
+            border: 2px solid #ffc107;
+            box-shadow: 0 0 40px #7f00ff;
+            animation: zoomIn 0.3s forwards;
+        }
+        @keyframes zoomIn {
+            from {opacity: 0; transform: scale(0.8);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        /* Responsiveness */
+        @media (max-width: 640px) {
+            header h1 { font-size: 2rem; gap: 5px; }
+            header h1 i { width: 1.5rem; height: 1.5rem; }
+            #banner h2 { font-size: 1.75rem; }
+            .quote-card blockquote { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <section id="banner" class="text-center mb-16 p-8 md:p-10 rounded-xl shadow-2xl border-t-4 border-glow-purple" style="background-color: #2c2c43;">
+                <h2 class="text-2xl sm:text-3xl font-bold text-glow-yellow mb-2 tracking-wider">
+                    "PAPAN MOTIVASI X RPL 1"
+                </h2>
+                <p class="text-md sm:text-lg text-gray-400">
+                    Setiap baris kode dan kata-kata motivasi adalah kekuatan.
+                </p>
+            </section>
+
+            <div class="quote-grid columns-1 sm:columns-2 lg:columns-3 gap-8" id="quoteGrid">
+                </div>
+        </main>
+
+        <div class="fab-container fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50">
+            <div class="fab w-14 h-14 sm:w-16 sm:h-16 rounded-full text-2xl sm:text-3xl flex items-center justify-center cursor-pointer shadow-lg" id="openModalNew">
+                <i data-lucide="plus"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="formModal" class="modal-overlay hidden fixed inset-0 justify-center items-center z-[1000]">
+        <div class="modal-content p-6 sm:p-8 rounded-xl max-w-lg w-11/12 sm:w-full" style="animation: zoomIn 0.3s forwards;">
+            <button class="modal-close-btn absolute top-4 right-4 text-2xl text-red-500 hover:text-red-400" onclick="closeModal()">
+                <i data-lucide="x-circle"></i>
+            </button>
+            <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-glow-yellow mb-6 border-b border-gray-700 pb-2 text-center">Tulis Mantra Coding Anda</h2>
+            
+            <form id="motivationForm">
+                <input type="hidden" id="quoteId" value="">
+                
+                <div class="mb-4">
+                    <label for="namaSamaran" class="block text-white font-medium mb-2">Nama Kode Anda</label>
+                    <input type="text" id="namaSamaran" placeholder="Kosongkan jika Anonim" class="w-full p-3 rounded-lg border border-glow-purple bg-[#1a1a2e] text-glow-yellow focus:ring-2 focus:ring-glow-purple transition duration-150">
+                </div>
+                
+                <div class="mb-6">
+                    <label for="motivasi" class="block text-white font-medium mb-2">Motivasi/Pesan <span class="text-red-500">*</span></label>
+                    <textarea id="motivasi" required placeholder="Tulis baris inspirasi Anda di sini..." class="w-full p-3 rounded-lg border border-glow-purple bg-[#1a1a2e] text-white focus:ring-2 focus:ring-glow-purple transition duration-150 h-32 resize-none"></textarea>
+                </div>
+                
+                <div class="flex justify-end gap-3">
+                    <button type="button" class="btn bg-gray-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-gray-500 transition duration-150" id="closeModalBtn">Batal</button>
+                    <button type="submit" class="btn bg-glow-yellow text-[#1a1a2e] py-2 px-4 rounded-lg font-bold hover:opacity-90 transition duration-150 flex items-center gap-2" style="background-color: #ffc107;">
+                        <span id="submitText">Unggah & Sebarkan</span> <i data-lucide="rocket" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Mock dan Storage ---
+        let quotes = [
+            { id: 1, text: "Coding itu bukan tentang seberapa cepat selesai, tapi seberapa bersih kodenya. Semangat X RPL!", author: "Si Paling Clean Code", likes: 15 },
+            { id: 2, text: "Jangan pernah takut error. Error itu guru terbaik, apalagi error di jam 3 pagi.", author: "Admin Magang", likes: 8 },
+            { id: 3, text: "Motivasi hari ini: Tidur adalah *bug* yang harus *di-fix* setelah *deadline*.", author: "Anonim", likes: 23 },
+        ];
+        
+        // Load data dari Session Storage jika ada
+        let likeStates = JSON.parse(sessionStorage.getItem('likeStates')) || {};
+        const storedQuotes = sessionStorage.getItem('quotes');
+        if (storedQuotes) {
+            quotes = JSON.parse(storedQuotes);
+        }
+        let nextId = quotes.length > 0 ? quotes.reduce((max, q) => (q.id > max ? q.id : max), 0) + 1 : 1;
+
+        // Warna Glow Acak
+        const glowColors = [
+            '#7f00ff', // Primary Purple Glow
+            '#ffc107', // Accent Yellow Glow
+            '#34d399', // Green
+            '#3b82f6', // Blue
+            '#ef4444', // Red
+        ];
+
+        function getRandomGlowColor() {
+            return glowColors[Math.floor(Math.random() * glowColors.length)];
+        }
+
+        // --- Fungsi Rendering ---
+        function renderQuotes() {
+            const quoteGrid = document.getElementById('quoteGrid');
+            quoteGrid.innerHTML = '';
+            
+            // Urutkan quotes dari yang terbaru (ID tertinggi)
+            quotes.sort((a, b) => b.id - a.id);
+            
+            quotes.forEach(quote => {
+                const newCard = document.createElement('div');
+                const isLiked = likeStates[quote.id];
+                const likeColorClass = isLiked ? 'text-red-500 liked' : 'text-gray-400';
+                
+                newCard.className = 'quote-card interactive-card p-6 rounded-lg mb-8';
+                
+                const randomGlow = getRandomGlowColor();
+                newCard.style.setProperty('--card-shadow-color-main', randomGlow);
+
+                newCard.innerHTML = `
+                    <blockquote><p>${quote.text}</p></blockquote>
+                    <span class="text-sm font-semibold text-glow-purple mt-4 block text-right">
+                        — ${quote.author}
+                    </span>
+                    <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-700">
+                        <div class="flex gap-3">
+                            <button class="text-xl text-gray-400 hover:text-green-400 transition duration-150" onclick="openModalEdit(${quote.id})">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                            <button class="text-xl text-gray-400 hover:text-red-500 transition duration-150" onclick="deleteQuote(${quote.id})">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <button class="like-btn text-2xl transition duration-150 ${likeColorClass}" data-id="${quote.id}" onclick="toggleLike(this, ${quote.id})">
+                                <i data-lucide="heart"></i>
+                            </button>
+                            <span class="text-sm font-bold text-white ml-2" id="like-count-${quote.id}">${quote.likes}</span>
+                        </div>
+                    </div>
+                `;
+                quoteGrid.appendChild(newCard);
+            });
+            lucide.createIcons();
+        }
+
+        // --- Fungsi Like Counter ---
+        function toggleLike(btn, id) {
+            const likeCountSpan = document.getElementById(`like-count-${id}`);
+            const quoteIndex = quotes.findIndex(q => q.id === id);
+            
+            if (quoteIndex === -1) return; // Jaga-jaga jika quote tidak ditemukan
+
+            if (likeStates[id]) {
+                delete likeStates[id];
+                quotes[quoteIndex].likes -= 1;
+                btn.classList.remove('text-red-500', 'liked');
+                btn.classList.add('text-gray-400');
+            } else {
+                likeStates[id] = true;
+                quotes[quoteIndex].likes += 1;
+                btn.classList.add('text-red-500', 'liked');
+                btn.classList.remove('text-gray-400');
+            }
+            
+            likeCountSpan.textContent = quotes[quoteIndex].likes;
+            updateStorage();
+        }
+
+        // --- Fungsi Edit & Hapus ---
+        function updateStorage() {
+            sessionStorage.setItem('likeStates', JSON.stringify(likeStates));
+            sessionStorage.setItem('quotes', JSON.stringify(quotes));
+        }
+
+        function deleteQuote(id) {
+            if (confirm("Anda yakin ingin menghapus motivasi ini?")) {
+                quotes = quotes.filter(q => q.id !== id);
+                delete likeStates[id];
+                updateStorage();
+                renderQuotes();
+            }
+        }
+
+        // --- Modal & Form Logic ---
+        const modal = document.getElementById('formModal');
+        const openBtnNew = document.getElementById('openModalNew');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const form = document.getElementById('motivationForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const submitText = document.getElementById('submitText');
+        const quoteIdInput = document.getElementById('quoteId');
+        const namaInput = document.getElementById('namaSamaran');
+        const motivasiInput = document.getElementById('motivasi');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            form.reset();
+            quoteIdInput.value = ''; // Reset ID setelah ditutup
+        }
+
+        function openModalNew() {
+            modalTitle.textContent = 'Tulis Mantra Coding Anda';
+            submitText.textContent = 'Unggah & Sebarkan';
+            openModal();
+        }
+
+        function openModalEdit(id) {
+            const quote = quotes.find(q => q.id === id);
+            if (!quote) return;
+
+            modalTitle.textContent = 'Edit Mantra Coding';
+            submitText.textContent = 'Simpan Perubahan';
+            
+            quoteIdInput.value = id;
+            namaInput.value = quote.author === 'Anonim' ? '' : quote.author;
+            motivasiInput.value = quote.text;
+            
+            openModal();
+        }
+
+        openBtnNew.onclick = openModalNew;
+        closeBtn.onclick = closeModal;
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Handle Submit Form (Tambah/Edit)
+        form.onsubmit = function(event) {
+            event.preventDefault();
+
+            const id = quoteIdInput.value ? parseInt(quoteIdInput.value) : null;
+            const nama = namaInput.value.trim() || 'Anonim';
+            const motivasi = motivasiInput.value.trim();
+            
+            const cleanedMotivasi = motivasi.replace(/^"|"$/g, '').replace(/^'|'$/g, '');
+
+            if (!cleanedMotivasi) {
+                alert('Motivasi tidak boleh kosong!');
+                return;
+            }
+
+            if (id) {
+                // Mode Edit
+                const quoteIndex = quotes.findIndex(q => q.id === id);
+                if (quoteIndex !== -1) {
+                    quotes[quoteIndex].text = cleanedMotivasi;
+                    quotes[quoteIndex].author = nama;
+                }
+            } else {
+                // Mode Tambah Baru
+                const newQuote = {
+                    id: nextId++,
+                    text: cleanedMotivasi,
+                    author: nama,
+                    likes: 0
+                };
+                quotes.push(newQuote);
+            }
+
+            updateStorage();
+            renderQuotes();
+            closeModal();
+        }
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuotes();
+        });
+    </script>
+
+</body>
+</html>

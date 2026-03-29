@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanz Creator - Joki Edit & Desain Profesional Keren</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================================== */
+        /* CSS INLINE & UTAMA */
+        /* ================================== */
+        /* Variabel Tema */
+        :root {
+            /* Light Mode Defaults */
+            --primary-color: #007BFF;
+            --secondary-color: #28a745;
+            --accent-color: #FFC107;
+            --danger-color: #dc3545;
+            --bg-primary: #f9f9f9;
+            --bg-secondary: #ffffff;
+            --text-color: #212529;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --card-hover-shadow: rgba(0, 123, 255, 0.25);
+            --scrollbar-thumb: #bbb;
+        }
+
+        /* Dark Mode */
+        .dark-mode {
+            --primary-color: #61A5FA; /* Light Blue for contrast */
+            --secondary-color: #71e089;
+            --accent-color: #FFD700;
+            --danger-color: #ff6347;
+            --bg-primary: #1D1E22; /* Darker charcoal background */
+            --bg-secondary: #2C2D33; /* Slightly lighter card background */
+            --text-color: #F0F0F0;
+            --shadow-color: rgba(255, 255, 255, 0.08);
+            --card-hover-shadow: rgba(97, 165, 250, 0.35);
+            --scrollbar-thumb: #555;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-color);
+            transition: background-color 0.5s, color 0.5s;
+            overflow-x: hidden; /* Prevents horizontal scroll from animations */
+        }
+
+        /* Scrollbar Styling for a cooler look */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: var(--primary-color);
+            border-radius: 20px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* --- Utilities & Buttons --- */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--bg-secondary);
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            box-shadow: 0 5px 15px var(--card-hover-shadow);
+        }
+
+        .btn-accent {
+            background-color: var(--secondary-color);
+            color: var(--bg-secondary);
+        }
+
+        .btn-accent:hover {
+            background-color: #1e7e34;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        /* ================================== */
+        /* PRELOADER & HEADER STYLES */
+        /* ================================== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 123, 255, 0.3);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Header */
+        .header {
+            background-color: var(--bg-secondary);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo (Unchanged) */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-color);
+            overflow: hidden;
+        }
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0;
+        }
+        .logo-text p {
+            font-size: 12px;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        /* Nav & Theme Switch (Unchanged) */
+        .nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        .nav ul li {
+            margin-left: 30px;
+        }
+        .nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        .theme-switch {
+            width: 50px;
+            height: 25px;
+            background-color: var(--bg-primary);
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid var(--primary-color);
+        }
+        .theme-switch::before {
+            content: '☀️';
+            position: absolute;
+            top: 50%;
+            left: 3px;
+            transform: translateY(-50%);
+            font-size: 14px;
+            z-index: 1;
+        }
+        .dark-mode .theme-switch::before {
+            content: '🌙';
+            left: auto;
+            right: 3px;
+        }
+        .theme-switch .toggle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        .dark-mode .theme-switch .toggle {
+            transform: translateX(23px);
+        }
+
+        /* ================================== */
+        /* HERO SECTION */
+        /* ================================== */
+        .hero {
+            /* TAMBAH: Gradien Latar Belakang Keren */
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); 
+            padding: 80px 0;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 500px;
+            /* Parallax Background */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23ddd" opacity=".2"/></svg>');
+            background-size: 100px 100px;
+            background-attachment: fixed;
+        }
+        .dark-mode .hero {
+            background: linear-gradient(135deg, #1D1E22 0%, #2C2D33 100%); 
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23333" opacity=".2"/></svg>');
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            gap: 40px;
+            padding-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .typing-text {
+            color: var(--primary-color);
+            border-right: 4px solid var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: blink-caret 0.75s step-end infinite;
+            display: inline-block;
+            font-style: italic;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-color); }
+        }
+
+        /* Icon Animation Container (Unchanged) */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .icon-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-width: 300px;
+            max-width: 400px;
+            height: 300px;
+        }
+        .icon-center {
+            width: 150px;
+            height: 150px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            color: var(--bg-secondary);
+            position: absolute;
+            box-shadow: 
+                0 0 10px var(--primary-color),
+                0 0 20px rgba(0, 123, 255, 0.5) inset;
+            opacity: 0.9;
+        }
+        .icon-item {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color); 
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s;
+            filter: drop-shadow(0 0 5px var(--text-color)); 
+        }
+        .icon-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .icon-item:nth-child(1) { top: 0; left: 50%; transform: translate(-50%) rotate(0deg); animation: spin 15s linear infinite; transform-origin: 50% 150px; }
+        .icon-item:nth-child(2) { bottom: 0; left: 0; animation: spin 15s linear infinite; transform-origin: 200% 50%; }
+        .icon-item:nth-child(3) { bottom: 0; right: 0; animation: spin 15s linear infinite; transform-origin: -100% 50%; }
+        .icon-item:nth-child(4) { top: 50%; right: 0; transform: translate(0, -50%) rotate(0deg); animation: spin 15s linear infinite; transform-origin: -150% 50%; }
+        .icon-container { animation: spin 20s linear infinite reverse; }
+
+
+        /* ================================== */
+        /* SECTION & LAYANAN (SERVICES) STYLES */
+        /* ================================== */
+        section {
+            padding: 80px 0;
+            opacity: 1; 
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+
+        .services {
+            background-color: var(--bg-secondary);
+        }
+
+        .filter-options {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .filter-options button {
+            background-color: var(--bg-primary);
+            color: var(--text-color);
+            padding: 8px 15px;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-options button:hover, .filter-options button.active {
+            background-color: var(--primary-color);
+            color: var(--bg-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--card-hover-shadow);
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* MODIFIKASI: Card Lebih Keren */
+        .card {
+            background-color: var(--bg-primary);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Efek hover lebih smooth */
+            border: none;
+            border-bottom: 5px solid var(--primary-color); /* Garis penekanan */
+            opacity: 1; 
+            display: block;
+        }
+
+        .card.hidden-by-filter {
+            display: none;
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px var(--card-hover-shadow);
+        }
+        
+        /* MODIFIKASI: Price Tag Lebih Menarik */
+        .price-tag {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--danger-color); /* Warna merah/bahaya untuk menarik perhatian */
+            margin-bottom: 20px;
+            display: block;
+            text-shadow: 0 0 5px rgba(255, 69, 0, 0.3); 
+        }
+        
+        /* ================================== */
+        /* PORTOFOLIO STYLES (MODIFIKASI) */
+        /* ================================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.4s;
+            cursor: pointer;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.5s;
+        }
+        .portfolio-item:hover img {
+            filter: brightness(0.6);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-overlay h5 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+        .portfolio-overlay p {
+            font-style: italic;
+            margin: 0;
+        }
+
+
+        /* ================================== */
+        /* FITUR EKSTRA (KEUNGGULAN & STATS) */
+        /* ================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .feature-item {
+            padding: 25px;
+            border-radius: 10px;
+            background-color: var(--bg-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+        .feature-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-item {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--bg-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            text-align: center;
+            border-left: 5px solid var(--secondary-color);
+        }
+        .stat-item .number {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+        .stat-item .label {
+            font-weight: 600;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* ================================== */
+        /* TESTIMONIAL & FOOTER */
+        /* ================================== */
+        .review-card {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            margin-bottom: 20px;
+        }
+
+        .cta-modified {
+            padding: 50px 0;
+            background: linear-gradient(90deg, var(--primary-color), #004a9e);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .footer {
+            background-color: var(--bg-secondary);
+            padding: 50px 0 20px 0;
+            box-shadow: 0 -2px 10px var(--shadow-color);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-logo .logo-text h4 {
+            font-size: 18px;
+            font-weight: 900;
+        }
+        .footer-links h5, .footer-contact h5 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--shadow-color);
+            font-size: 14px;
+        }
+
+
+        /* ================================== */
+        /* MODAL (Diperbarui untuk S&K & KP) */
+        /* ================================== */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.7); 
+            animation: fadeIn 0.3s;
+        }
+        .modal-content {
+            background-color: var(--bg-secondary);
+            margin: 10% auto; 
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%; 
+            max-width: 650px; /* Lebar lebih besar untuk konten legal */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.4s;
+            border-top: 5px solid var(--primary-color);
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--danger-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* Style tambahan untuk modal S&K/KP */
+        .modal-content h4 {
+            color: var(--primary-color);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+        }
+
+
+        /* ================================== */
+        /* FLOATING ACTION BUTTONS (MODIFIKASI: HANYA BACK TO TOP) */
+        /* ================================== */
+        /* Back to Top Button */
+        #backToTopBtn {
+            display: none; 
+            position: fixed; 
+            bottom: 20px; /* Posisi standar */
+            right: 20px;
+            z-index: 1000; 
+            border: none; 
+            outline: none; 
+            background-color: var(--accent-color); 
+            color: var(--text-color); 
+            cursor: pointer; 
+            padding: 10px 15px; 
+            border-radius: 50%; 
+            font-size: 18px; 
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.5);
+            transition: all 0.3s;
+        }
+        #backToTopBtn:hover {
+            background-color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        /* ================================== */
+        /* FITUR BARU: TINGKAT KEHLIAN (SKILLS) */
+        /* ================================== */
+
+        /* Define Custom Skill Colors - Sesuai Permintaan User */
+        .skill-am { --skill-color: #4CAF50; } /* Hijau */
+        .skill-canva { --skill-color: #F44336; } /* Merah */
+        .skill-capcut { --skill-color: #FFC107; } /* Kuning */
+        .skill-photoshop { --skill-color: #2196F3; } /* Biru */
+
+        .skills-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Versi Garis (Progress Bar) */
+        .skill-bar-section {
+            flex: 1 1 45%;
+            min-width: 300px;
+            background-color: var(--bg-primary);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        .skill-bar-item {
+            margin-bottom: 25px;
+        }
+        .skill-bar-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-bar-container {
+            height: 12px;
+            background-color: var(--bg-secondary); /* Warna latar bar */
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px var(--shadow-color);
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--skill-color);
+            transition: width 1.5s ease-out;
+            border-radius: 6px;
+            width: 0; /* Start from 0 for animation */
+        }
+
+        /* Versi Lingkaran (Skill Circle) */
+        .skill-circle-section {
+            flex: 1 1 45%;
+            min-width: 300px;
+            text-align: center;
+            background-color: var(--bg-primary);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        .circle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .skill-circle {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 10px auto;
+        }
+        .circle-svg {
+            transform: rotate(-90deg);
+        }
+        .circle-bg {
+            fill: none;
+            stroke-width: 8;
+            stroke: var(--bg-secondary);
+        }
+        .circle-progress {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke: var(--skill-color);
+            transition: stroke-dashoffset 2s ease-out;
+            stroke-dasharray: 283; /* 2 * PI * R (45) */
+            stroke-dashoffset: 283; /* Default 100% hidden */
+        }
+        .skill-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        .skill-circle-label {
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* ================================== */
+        /* FITUR BARU: FAQ ACCORDION */
+        /* ================================== */
+        .accordion {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        .accordion-item {
+            border: 1px solid var(--shadow-color);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--bg-secondary);
+        }
+        .accordion-header {
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .accordion-header:hover {
+            background-color: var(--bg-primary);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s;
+            background-color: var(--bg-primary);
+        }
+        .accordion-content.active {
+            padding: 15px 20px;
+            max-height: 500px; /* Cukup besar */
+        }
+        .accordion-header i {
+            transition: transform 0.3s;
+        }
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+
+        /* ================================== */
+        /* MODIFIKASI: RESPONSIVE & HAMBURGER */
+        /* ================================== */
+        .nav-mobile-icon {
+            display: none; /* Default hidden */
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary-color);
+            order: 2; /* Posisikan di kanan, di samping theme switch */
+            margin-left: 15px;
+        }
+
+        .nav-mobile {
+            display: none; /* Menu default tersembunyi */
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            box-shadow: 0 10px 20px var(--shadow-color);
+            z-index: 990;
+            padding: 20px 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            transform: translateY(-10px);
+            opacity: 0;
+        }
+        .nav-mobile.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .nav-mobile ul {
+            flex-direction: column;
+            text-align: center;
+            list-style: none;
+            padding: 0;
+        }
+        .nav-mobile ul li {
+            margin: 15px 0;
+        }
+        .nav-mobile ul li a {
+            font-size: 1.1em;
+            padding: 10px 0;
+            display: block;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+        .nav-mobile ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 900px) {
+            .header-content {
+                padding: 0 20px;
+                justify-content: space-between;
+            }
+            .nav {
+                display: none; 
+            }
+            .nav-mobile-icon {
+                display: block; /* Tampilkan Hamburger di mobile */
+            }
+            .theme-switch {
+                order: 1; /* Posisikan theme switch di sebelah kiri Hamburger */
+            }
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 0;
+            }
+            .hero h2 {
+                font-size: 36px;
+            }
+            .icon-container {
+                margin-bottom: 30px;
+                height: 250px; /* Ukuran lebih kecil di mobile */
+                max-width: 300px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr; /* 1 kolom di mobile */
+            }
+            #backToTopBtn {
+                bottom: 20px; /* Kembali ke posisi standar di mobile */
+            }
+            .footer-links {
+                text-align: center;
+            }
+            .footer-links ul {
+                padding: 0;
+            }
+            .footer-logo {
+                text-align: center;
+            }
+            .footer-logo .logo {
+                justify-content: center;
+            }
+            .before-after-container {
+                max-width: 100%;
+            }
+            .after-image img {
+                width: 100vw; /* Sesuaikan dengan lebar viewport */
+            }
+        }
+    </style>
+</head>
+<body id="body">
+    
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 style="color: var(--primary-color);">Konfirmasi Pemesanan</h3>
+            <p>Anda akan memesan layanan:</p>
+            <h4 id="modal-service-name" style="font-size: 1.5em; margin: 10px 0; color: var(--secondary-color);"></h4>
+            <p>Perkiraan Harga: <span id="modal-service-price" style="font-weight: 700;"></span></p>
+            <p style="font-style: italic; margin-bottom: 20px;">Deskripsi: <span id="modal-service-desc"></span></p>
+            <a id="modal-wa-link" target="_blank" class="btn btn-accent" style="width: 100%; text-align: center; padding: 15px;">
+                Lanjut ke WhatsApp (Admin) <i class="fab fa-whatsapp"></i>
+            </a>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">*Harga final akan dikonfirmasi oleh Admin. Ini adalah estimasi awal.</p>
+        </div>
+    </div>
+    
+    <div id="skModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn sk-close">&times;</span>
+            <h3>Syarat & Ketentuan Layanan Sanz Creator</h3>
+            <p style="font-weight: bold; margin-bottom: 10px;">Mohon dibaca sebelum melakukan pemesanan.</p>
+            <h4>1. Proses Pemesanan</h4>
+            <p>Klien wajib memberikan deskripsi, referensi, dan file sumber (bahan baku) yang jelas. Setelah itu, Admin akan memberikan penawaran harga final dan waktu pengerjaan.</p>
+            <h4>2. Pembayaran</h4>
+            <p>Kami memerlukan pembayaran **Uang Muka (DP) minimal 50%** sebelum pengerjaan dimulai. Pembayaran penuh dilakukan setelah hasil akhir disetujui dan sebelum file final dikirimkan.</p>
+            <h4>3. Revisi</h4>
+            <p>Setiap layanan mendapatkan **2x Revisi Minor Gratis**. Revisi Mayor (perubahan konsep total/ganti bahan baku lebih dari 50%) akan dikenakan biaya tambahan. Batas waktu klaim revisi adalah 3 hari setelah file hasil pertama dikirim.</p>
+            <h4>4. Pembatalan</h4>
+            <p>Pembatalan yang dilakukan setelah proses pengerjaan dimulai (dan pembayaran DP diterima) akan dikenakan biaya pembatalan sebesar 50% dari total harga yang disepakati.</p>
+            <h4>5. Hak Penggunaan File</h4>
+            <p>Sanz Creator berhak menggunakan hasil akhir proyek sebagai bagian dari portofolio promosi, kecuali klien secara eksplisit meminta kerahasiaan penuh saat pemesanan (dikenakan biaya tambahan kerahasiaan).</p>
+        </div>
+    </div>
+
+    <div id="kpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn kp-close">&times;</span>
+            <h3>Kebijakan Privasi Sanz Creator</h3>
+            <p style="font-weight: bold; margin-bottom: 10px;">Komitmen kami terhadap data Anda.</p>
+            <h4>1. Informasi yang Kami Kumpulkan</h4>
+            <p>Kami hanya mengumpulkan informasi minimal yang diperlukan untuk menyelesaikan proyek, yaitu: Nama/Inisial, Kontak WhatsApp, Deskripsi detail proyek, dan File sumber (foto, video, materi, naskah).</p>
+            <h4>2. Kerahasiaan File Sumber</h4>
+            <p>Semua file sumber dari klien dijamin **100% kerahasiaannya**. File akan kami hapus secara permanen dari penyimpanan kami 7 hari setelah proyek selesai dan disetujui klien.</p>
+            <h4>3. Penggunaan File Hasil</h4>
+            <p>File hasil akhir mungkin digunakan sebagai portofolio (Lihat S&K poin 5). Kami tidak akan menyebarkan data pribadi klien (nama lengkap atau kontak) tanpa izin tegas dari klien.</p>
+            <h4>4. Keamanan Data</h4>
+            <p>Kami menggunakan langkah-langkah keamanan digital standar untuk melindungi data yang Anda berikan dari akses, penggunaan, atau pengungkapan yang tidak sah.</p>
+        </div>
+    </div>
+
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="#hero" class="logo">
+                <div class="logo-circle">
+                    <img src="/sanz.jpg" alt="Logo Sanz Creator"> 
+                </div>
+                <div class="logo-text">
+                    <h1>Sanz Creator</h1>
+                    <p>@xy.sanz.kcee</p>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#skills-section">Keahlian</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#testimonial">Testimoni</a></li>
+                    <li><a href="#extra-features">Keunggulan</a></li>
+                    <li>
+                        <div class="theme-switch" id="theme-switch">
+                            <div class="toggle"></div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="nav-mobile-icon" id="mobile-menu-icon">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-mobile" id="nav-mobile">
+        <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#portfolio">Portofolio</a></li>
+            <li><a href="#skills-section">Keahlian</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#testimonial">Testimoni</a></li>
+            <li><a href="#extra-features">Keunggulan</a></li>
+        </ul>
+    </nav>
+    
+    <div id="main-content">
+        <section class="hero" id="hero">
+            <div class="container hero-content">
+                <div class="hero-text" data-aos="fade-right">
+                    <h2>Solusi Cepat Saat Anda Dihadapkan Masalah: <br><span class="typing-text"></span></h2>
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">
+                        Stop pusing! Sanz Creator hadir untuk menjoki semua kebutuhan edit & desain Anda, dari tugas sekolah/kuliah hingga konten profesional. 
+                        **Hasil Rapi, Harga Termurah, Garansi Revisi.**
+                    </p>
+                    <a href="#services" class="btn btn-primary">Lihat Semua Layanan <i class="fas fa-arrow-down"></i></a>
+                    <a href="https://wa.me/6283194798255?text=Halo%20Admin%2C%20saya%20mau%20bertanya%20tentang%20jasa%20joki%20edit." target="_blank" class="btn btn-accent">Hubungi Sekarang <i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div class="icon-container" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="icon-center"><i class="fas fa-magic"></i></div>
+                    <div class="icon-item" style="--rotation: 0deg;"><img src="/am.jpg" alt="Icon Alight Motion"></div>
+                    <div class="icon-item" style="--rotation: 90deg;"><img src="/capcut.jpg" alt="Icon CapCut"></div>
+                    <div class="icon-item" style="--rotation: 180deg;"><img src="/canva.jpg" alt="Icon Canva"></div>
+                    <div class="icon-item" style="--rotation: 270deg;"><img src="/ps 1.jpg" alt="Icon Photoshop"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Layanan Joki Edit & Desain Terbaik</h3>
+                
+                <div class="filter-options" data-aos="fade-up" data-aos-delay="100">
+                    <button data-filter="all" class="active">Semua</button>
+                    <button data-filter="video">Video Editing</button>
+                    <button data-filter="design">Desain Grafis</button>
+                    <button data-filter="price-low">Harga Murah (≤ 10k)</button>
+                    <button data-filter="rush-order">Opsi RUSH ⚡</button>
+                </div>
+
+                <div class="service-cards">
+                    
+                    <div class="card" data-aos="zoom-in-up" data-aos-delay="0" data-category="design" data-price="5000" data-name="Photoshop Dasar">
+                        <h4><i class="fas fa-camera-retro"></i> Photoshop Dasar</h4>
+                        <p>Retouch foto, ganti background, edit minor untuk berbagai kebutuhan.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Retouch & Smoothing Wajah</li>
+                            <li><i class="fas fa-check-circle"></i> Ganti Background Kualitas HD</li>
+                            <li><i class="fas fa-check-circle"></i> Manipulasi Foto Sederhana</li>
+                            <li><i class="fas fa-clock"></i> Opsi Rush ⚡ (+50%)</li>
+                        </ul>
+                        <span class="price-tag">Mulai 5k - 10k</span>
+                        <button class="btn btn-accent order-btn" data-name="Photoshop Dasar" data-price="5k - 10k" data-desc="Retouch, Ganti Background (PS Dasar)">Pesan & Tanya Diskon 💬</button>
+                    </div>
+
+                    <div class="card" data-aos="zoom-in-up" data-aos-delay="100" data-category="design" data-price="2000" data-name="Canva Expert">
+                        <h4><i class="fas fa-palette"></i> Canva Expert</h4>
+                        <p>Desain untuk tugas sekolah/kuliah hingga branding medsos.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> PPT Profesional & Rapi</li>
+                            <li><i class="fas fa-check-circle"></i> Poster Kreatif & Unik</li>
+                            <li><i class="fas fa-check-circle"></i> Desain Grafis (Feed, Story)</li>
+                            <li><i class="fas fa-clock"></i> Opsi Rush ⚡ (+50%)</li>
+                        </ul>
+                        <span class="price-tag">Mulai 2k - 5k</span>
+                        <button class="btn btn-accent order-btn" data-name="Canva Expert" data-price="2k - 5k" data-desc="PPT, Poster, Desain Grafis (Canva)">Pesan & Tanya Diskon 💬</button>
+                    </div>
+
+                    <div class="card" data-aos="zoom-in-up" data-aos-delay="200" data-category="video" data-price="15000" data-name="Alight Motion Pro">
+                        <h4><i class="fas fa-film"></i> Alight Motion Pro</h4>
+                        <p>Video jedag-jedug cinematic dengan transisi smooth.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> JJ Soft Spoken & smooth</li>
+                            <li><i class="fas fa-check-circle"></i> JJ mengerikan</li>
+                            <li><i class="fas fa-check-circle"></i> JJ kece</li>
+                            <li><i class="fas fa-check-circle"></i> Photograpy & Typhograpy</li>
+                            <li><i class="fas fa-clock"></i> Opsi Rush ⚡ (+25%)</li>
+                        </ul>
+                        <span class="price-tag">Mulai 2k - 6k</span>
+                        <button class="btn btn-accent order-btn" data-name="Alight Motion Pro" data-price="2k - 6k" data-desc="Video Jedag-Jedug (AM Pro)">Pesan & Tanya Diskon 💬</button>
+                    </div>
+
+                    <div class="card" data-aos="zoom-in-up" data-aos-delay="300" data-category="video" data-price="10000" data-name="CapCut Editor">
+                        <h4><i class="fas fa-video"></i> CapCut Editor</h4>
+                        <p>Solusi cepat untuk kebutuhan video harian dan tugas.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Video Tugas Sekolah</li>
+                            <li><i class="fas fa-check-circle"></i> Vlog & Video Pendek Menarik</li>
+                            <li><i class="fas fa-check-circle"></i> Editing Video Cepat & Rapi</li>
+                            <li><i class="fas fa-clock"></i> Opsi Rush ⚡ (+25%)</li>
+                        </ul>
+                        <span class="price-tag">Mulai 5k - 10k</span>
+                        <button class="btn btn-accent order-btn" data-name="CapCut Editor" data-price="5k - 10k" data-desc="Video Tugas/Vlog (CapCut)">Pesan & Tanya Diskon 💬</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <hr>
+
+        <section id="portfolio" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Portofolio Pilihan Kami</h3>
+                <p style="text-align: center; margin-bottom: 30px;" data-aos="fade-up" data-aos-delay="100">
+                    Beberapa karya terbaik yang sudah kami kerjakan.
+                </p>
+
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-software="ps" data-aos="fade-up">
+                        <img src="/port-ps.jpg" alt="Contoh Edit Photoshop">
+                        <div class="portfolio-overlay">
+                            <h5>Background Profesi Keren</h5>
+                            <p>Photoshop Dasar</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-software="am" data-aos="fade-up" data-aos-delay="100">
+                        <img src="/port-am.jpg" alt="Contoh Edit Alight Motion">
+                        <div class="portfolio-overlay">
+                            <h5>Video JJ Smooth</h5>
+                            <p>Alight Motion Pro</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-software="canva">
+                        <img src="/port-poster.jpg" alt="Contoh Poster Event">
+                        <div class="portfolio-overlay">
+                            <h5>Poster Event Modern</h5>
+                            <p>Canva Expert</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-software="capcut">
+                        <img src="/port-vlog.jpg" alt="Contoh Video Vlog">
+                        <div class="portfolio-overlay">
+                            <h5>Video Tugas Kampus</h5>
+                            <p>CapCut Editor</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-software="ps" data-aos="fade-up" data-aos-delay="200">
+                        <img src="/port-retouch.jpg" alt="Contoh Retouch Foto">
+                        <div class="portfolio-overlay">
+                            <h5>Retouch & Manipulasi</h5>
+                            <p>Photoshop Dasar</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="https://tiktok.com/@akuntiktokanda" target="_blank" class="btn btn-primary">Lihat Lebih Banyak di TikTok <i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="extra-features" style="background-color: var(--bg-primary);">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Kenapa Harus Sanz Creator?</h3>
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Super Cepat (RUSH)</h4>
+                        <p>Tugas kepepet? Kami menyediakan opsi pengerjaan kilat 24 jam.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Garansi Revisi</h4>
+                        <p>Hasil tidak sesuai? Kami berikan revisi minor gratis sampai pas!</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-lock"></i>
+                        <h4>Data Aman</h4>
+                        <p>File dan data pribadi Anda terjamin kerahasiaannya. Kami profesional.</p>
+                    </div>
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-wallet"></i>
+                        <h4>Harga Fleksibel</h4>
+                        <p>Bisa nego atau sesuaikan budget? Tanya via WA untuk harga terbaik!</p>
+                    </div>
+                </div>
+
+                <h3 class="section-title" data-aos="fade-up" style="margin-top: 50px;">Statistik Kepercayaan Kami</h3>
+                <div class="stats-grid">
+                    <div class="stat-item" data-aos="zoom-in" data-aos-delay="100" data-end-value="250">
+                        <span class="number">0</span>
+                        <span class="label">Proyek Selesai</span>
+                    </div>
+                    <div class="stat-item" data-aos="zoom-in" data-aos-delay="200" data-end-value="98" data-suffix="%">
+                        <span class="number">0</span>
+                        <span class="label">Tingkat Kepuasan</span>
+                    </div>
+                    <div class="stat-item" data-aos="zoom-in" data-aos-delay="300" data-end-value="500">
+                        <span class="number">0</span>
+                        <span class="label">Total Revisi Minor</span>
+                    </div>
+                    <div class="stat-item" data-aos="zoom-in" data-aos-delay="400" data-end-value="2" data-suffix="+">
+                        <span class="number">0</span>
+                        <span class="label">Tahun Beroperasi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills-section" style="padding: 60px 0; background-color: var(--bg-secondary);">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Tingkat Keahlian Kami <i class="fas fa-chart-line"></i></h3>
+                <p style="text-align: center; margin-bottom: 40px; font-style: italic;">Kami menggunakan warna yang telah disepakati: Hijau (AM), Merah (Canva), Kuning (CapCut), Biru (Photoshop).</p>
+
+                <div class="skills-container">
+
+                    <div class="skill-bar-section" data-aos="fade-right">
+                        <h4 style="color: var(--primary-color); margin-bottom: 20px;">Versi Garis (Progress Bar)</h4>
+
+                        <div class="skill-bar-item skill-am">
+                            <div class="skill-bar-label"><span>Alight Motion (AM)</span><span>95%</span></div>
+                            <div class="progress-bar-container"><div class="progress-bar" id="pb-am" data-level="95" style="width: 0;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-item skill-canva">
+                            <div class="skill-bar-label"><span>Canva Expert</span><span>90%</span></div>
+                            <div class="progress-bar-container"><div class="progress-bar" id="pb-canva" data-level="90" style="width: 0;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-item skill-capcut">
+                            <div class="skill-bar-label"><span>CapCut Editor</span><span>85%</span></div>
+                            <div class="progress-bar-container"><div class="progress-bar" id="pb-capcut" data-level="85" style="width: 0;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-item skill-photoshop">
+                            <div class="skill-bar-label"><span>Photoshop Dasar</span><span>80%</span></div>
+                            <div class="progress-bar-container"><div class="progress-bar" id="pb-photoshop" data-level="80" style="width: 0;"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-circle-section" data-aos="fade-left">
+                        <h4 style="color: var(--primary-color); margin-bottom: 20px;">Versi Lingkaran (Circular)</h4>
+                        <div class="circle-grid">
+                            
+                            <div class="skill-am">
+                                <div class="skill-circle">
+                                    <svg viewBox="0 0 100 100" class="circle-svg">
+                                        <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="45" class="circle-progress" data-percentage="95"></circle>
+                                    </svg>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="skill-circle-label">Alight Motion</div>
+                            </div>
+
+                            <div class="skill-canva">
+                                <div class="skill-circle">
+                                    <svg viewBox="0 0 100 100" class="circle-svg">
+                                        <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="45" class="circle-progress" data-percentage="90"></circle>
+                                    </svg>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="skill-circle-label">Canva</div>
+                            </div>
+
+                            <div class="skill-capcut">
+                                <div class="skill-circle">
+                                    <svg viewBox="0 0 100 100" class="circle-svg">
+                                        <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="45" class="circle-progress" data-percentage="85"></circle>
+                                    </svg>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <div class="skill-circle-label">CapCut</div>
+                            </div>
+                            
+                            <div class="skill-photoshop">
+                                <div class="skill-circle">
+                                    <svg viewBox="0 0 100 100" class="circle-svg">
+                                        <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="45" class="circle-progress" data-percentage="80"></circle>
+                                    </svg>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="skill-circle-label">Photoshop</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Pertanyaan Yang Sering Diajukan (FAQ)</h3>
+                
+                <div class="accordion">
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="accordion-header">
+                            <span>Berapa lama waktu pengerjaan normal dan RUSH?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Waktu pengerjaan normal berkisar antara **1-3 hari** tergantung kompleksitas dan antrian. Untuk layanan dengan opsi **RUSH**, kami menjamin selesai dalam **24 jam** atau kurang, dengan biaya tambahan yang telah ditentukan di deskripsi layanan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="accordion-header">
+                            <span>Apa itu revisi minor dan mayor?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>**Revisi Minor** adalah perubahan kecil seperti penggantian teks, penyesuaian warna, atau penyesuaian posisi. Revisi Mayor (perubahan total konsep) atau revisi tambahan akan dikenakan biaya. Batas waktu klaim revisi adalah 3 hari setelah file dikirim.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="accordion-header">
+                            <span>Apakah data dan file yang saya berikan aman?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Tentu saja. Kami menjamin **100% kerahasiaan** data dan file sumber yang Anda berikan. Semua file akan dihapus dari server kami dalam waktu 7 hari setelah proyek selesai dan disetujui, sesuai dengan **Kebijakan Privasi** kami.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="accordion-header">
+                            <span>Metode pembayaran apa saja yang diterima?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Kami menerima pembayaran melalui transfer Bank (BCA/Mandiri), dan E-Wallet (Dana, GoPay, OVO) serta QRIS. Detail pembayaran akan diberikan oleh Admin setelah konfirmasi pemesanan dan harga final.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    
+
+        <section class="testimonial" id="testimonial">
+            <div class="container">
+                <h3 class="section-title" data-aos="fade-up">Apa Kata Mereka? (Testimoni) <i class="fas fa-star"></i></h3>
+                
+                <div class="review-form-container" data-aos="zoom-in" style="max-width: 600px; margin: 0 auto 40px auto; background-color: var(--bg-primary); padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px var(--shadow-color);">
+                    <h4>Berikan Ulasan Anda!</h4>
+                    <form id="reviewForm">
+                        <div class="form-group"><input type="text" id="reviewerName" placeholder="Nama Anda" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; background-color: var(--bg-secondary); color: var(--text-color);"></div>
+                        <div class="form-group" style="display: flex; align-items: center; gap: 20px; margin-bottom: 10px;">
+                            <label style="margin-bottom: 0;">Rating Bintang:</label>
+                            <select id="ratingStar" style="flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; background-color: var(--bg-secondary); color: var(--text-color);" required>
+                                <option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option>
+                                <option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option>
+                                <option value="1">⭐</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><textarea id="reviewText" placeholder="Tuliskan pengalaman Anda..." required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; min-height: 100px; background-color: var(--bg-secondary); color: var(--text-color);"></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Ulasan</button>
+                    </form>
+                </div>
+
+                <div id="reviewList" style="max-width: 800px; margin: auto;">
+                    
+                    <div class="review-card" data-aos="fade-down" data-aos-delay="100">
+                        <div class="meta" style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span class="name" style="font-weight: 700;">Dewi A.</span>
+                            <div class="rating-stars" style="color: var(--accent-color);">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p>PPT tugas kuliah saya super keren! Pengerjaan RUSH-nya benar-benar cepat, padahal deadline tinggal 3 jam lagi. Recommended banget buat yang kepepet!</p>
+                    </div>
+                    
+                    <div class="review-card" data-aos="fade-down" data-aos-delay="200">
+                        <div class="meta" style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span class="name" style="font-weight: 700;">Bima S.</span>
+                            <div class="rating-stars" style="color: var(--accent-color);">⭐⭐⭐⭐</div>
+                        </div>
+                        <p>Video Jedag-Jedug Alight Motion-nya smooth parah! Harganya juga masih masuk akal untuk kantong pelajar. Good job, Sanz Creator!</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-modified" data-aos="zoom-in">
+            <div class="container">
+                <div class="cta-box">
+                    <h3>Punya Kebutuhan Edit Lain Yang Belum Tercantum?</h3>
+                    <p style="margin-bottom: 25px;">Hubungi kami sekarang untuk mendapatkan konsultasi dan penawaran harga terbaik untuk proyek kustom Anda.</p>
+                    <a href="https://wa.me/6283194798255?text=Halo%20Admin%2C%20saya%20mau%20bertanya%20tentang%20jasa%20edit%20kustom." target="_blank" class="btn btn-accent">Tanya Admin Sekarang! <i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="#hero" class="logo">
+                    <div class="logo-circle">
+                        <img src="/sanz.jpg" alt="Sanz Creator Profile"> 
+                    </div>
+                    <div class="logo-text">
+                        <h4>Sanz Creator</h4>
+                        <p>@xy.sanz.kcee</p>
+                    </div>
+                </a>
+                <p style="margin-top: 15px; font-size: 14px;">Kami adalah tim profesional yang siap membantu menyelesaikan tugas desain dan editing Anda dengan hasil terbaik dan harga terjangkau.</p>
+                <div style="margin-top: 20px;">
+                    <a href="https://tiktok.com/@akuntiktokanda" target="_blank" style="display: inline-block; font-size: 2em; margin-right: 10px; color: var(--text-color);"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" target="_blank" style="display: inline-block; font-size: 2em; margin-right: 10px; color: var(--text-color);"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/6283194798255" target="_blank" style="display: inline-block; font-size: 2em; color: var(--text-color);"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h5>Navigasi</h5>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#services">Layanan Joki</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#skills-section">Keahlian</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#testimonial">Testimoni</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="#" onclick="openSKModal(event)">Syarat & Ketentuan</a></li>
+                    <li><a href="#" onclick="openKPModal(event)">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h5>Hubungi Kami</h5>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/6283194798255" target="_blank" style="text-decoration: none; color: var(--primary-color);">+62 831 9479 8255</a></p>
+                <p><strong>Email:</strong> <a href="mailto:sanzcreator@email.com" style="text-decoration: none; color: var(--primary-color);">sanzcreator@email.com</a></p>
+                <p style="margin-top: 15px; font-size: 0.9em;">**Siap melayani 24 jam untuk order RUSH**</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            &copy; 2025 Sanz Creator. All Rights Reserved.
+        </div>
+    </footer>
+
+    <button onclick="topFunction()" id="backToTopBtn" title="Kembali ke Atas"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Ganti dengan nomor WhatsApp Admin Anda
+        const ADMIN_WA = '6281234567890'; 
+        
+        const body = document.getElementById('body');
+        const themeSwitch = document.getElementById('theme-switch');
+
+        // ==================================
+        // LOGIKA JS 1: PRELOADER
+        // ==================================
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
+            window.scrollTo(0, 0);
+        });
+
+        // ==================================
+        // LOGIKA JS 2: THEME SWITCHER
+        // ==================================
+        function setTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Cek preferensi tema saat dimuat
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            setTheme(true);
+        } else if (currentTheme === 'light') {
+            setTheme(false);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Default ke dark mode jika preferensi sistem gelap
+            setTheme(true); 
+        }
+
+        themeSwitch.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark-mode');
+            setTheme(!isDark);
+        });
+
+        // ==================================
+        // LOGIKA JS 3: TYPING ANIMATION (MODIFIKASI)
+        // ==================================
+        const typingElement = document.querySelector('.typing-text');
+        // KATA-KATA BARU SESUAI PERMINTAAN PENGGUNA
+        const textArray = [
+            'Tugas Kepepet', 
+            'Deadline Mepet', 
+            'Lagi Buntu Ide/Konsep', 
+            'Tidak Punya Banyak Waktu', 
+            'Budget Tipis/Kurang Dana', 
+            'Revisi Tak Berujung' // Tambahan versi saya
+        ];
+        let arrayIndex = 0;
+        let charIndex = 0;
+
+        function typeWriter() {
+            const currentText = textArray[arrayIndex];
+            if (charIndex < currentText.length) {
+                typingElement.textContent += currentText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(eraseText, 1500); // Tunggu sebentar sebelum menghapus
+            }
+        }
+
+        function eraseText() {
+            const currentText = typingElement.textContent;
+            if (currentText.length > 0) {
+                typingElement.textContent = currentText.substring(0, currentText.length - 1);
+                setTimeout(eraseText, 50);
+            } else {
+                arrayIndex = (arrayIndex + 1) % textArray.length; // Lanjut ke kata berikutnya
+                charIndex = 0;
+                setTimeout(typeWriter, 500); // Tunggu sebentar sebelum mengetik kata baru
+            }
+        }
+
+        // ==================================
+        // LOGIKA JS 4: ORDER MODAL POPUP
+        // ==================================
+        const modal = document.getElementById('orderModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const orderButtons = document.querySelectorAll('.order-btn');
+
+        orderButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const serviceName = this.getAttribute('data-name');
+                const servicePrice = this.getAttribute('data-price');
+                const serviceDesc = this.getAttribute('data-desc');
+                
+                document.getElementById('modal-service-name').textContent = serviceName;
+                document.getElementById('modal-service-price').textContent = servicePrice;
+                document.getElementById('modal-service-desc').textContent = serviceDesc;
+
+                const message = `Halo Admin, saya mau order Joki ${serviceName} yang perkiraan harganya ${servicePrice}. Mohon info proses selanjutnya dan harga fix-nya (termasuk jika ada opsi RUSH) ya.`;
+                const waLink = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+                document.getElementById('modal-wa-link').href = waLink;
+
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // ==================================
+        // LOGIKA JS 5: BACK TO TOP BUTTON
+        // ==================================
+        const backToTopBtn = document.getElementById("backToTopBtn");
+
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // ==================================
+        // LOGIKA JS 6: HAMBURGER MENU
+        // ==================================
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileMenu = document.getElementById('nav-mobile');
+        const mobileMenuLinks = document.querySelectorAll('#nav-mobile a');
+
+        mobileMenuIcon.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            // Ganti ikon burger menjadi X
+            mobileMenuIcon.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuIcon.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Tutup menu saat link diklik
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuIcon.querySelector('i').classList.add('fa-bars');
+                mobileMenuIcon.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ==================================
+        // LOGIKA JS 7: FILTER LAYANAN
+        // ==================================
+        const filterButtons = document.querySelectorAll('.filter-options button');
+        const serviceCards = document.querySelectorAll('.service-cards .card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Hapus class active dari semua tombol
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Tambahkan class active ke tombol yang diklik
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                serviceCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const price = parseInt(card.getAttribute('data-price'));
+                    
+                    // Reset visibility
+                    card.classList.remove('hidden-by-filter');
+                    let shouldShow = false;
+
+                    switch (filter) {
+                        case 'all':
+                            shouldShow = true;
+                            break;
+                        case 'video':
+                        case 'design':
+                            shouldShow = (category === filter);
+                            break;
+                        case 'price-low':
+                            shouldShow = (price <= 10000);
+                            break;
+                        case 'rush-order': 
+                            // Filter untuk layanan yang memiliki opsi rush order
+                            const hasRush = card.querySelector('li i.fa-clock');
+                            shouldShow = (hasRush !== null);
+                            break;
+                        default:
+                            shouldShow = true;
+                    }
+
+                    if (!shouldShow) {
+                        card.classList.add('hidden-by-filter');
+                    }
+                });
+                
+                // Refresh AOS setelah filter selesai (dengan sedikit delay)
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 500);
+            });
+        });
+
+
+        // ==================================
+        // LOGIKA JS 8: ULASAN (SIMULASI)
+        // ==================================
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewerName').value;
+            const rating = document.getElementById('ratingStar').value;
+            const text = document.getElementById('reviewText').value;
+            const reviewList = document.getElementById('reviewList');
+
+            let starDisplay = '';
+            for(let i = 0; i < rating; i++) {
+                starDisplay += '⭐';
+            }
+
+            const newReview = document.createElement('div');
+            newReview.classList.add('review-card');
+            newReview.setAttribute('data-aos', 'fade-down');
+            newReview.innerHTML = `
+                <div class="meta" style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span class="name" style="font-weight: 700;">${name} (Baru)</span>
+                    <div class="rating-stars" style="color: var(--accent-color);">${starDisplay}</div>
+                </div>
+                <p>${text}</p>
+            `;
+            
+            // Tambahkan ulasan baru di bagian paling atas
+            reviewList.prepend(newReview);
+            this.reset();
+            alert('Ulasan berhasil diunggah (simulasi)!');
+            AOS.refresh();
+        });
+
+        // ==================================
+        // LOGIKA JS 9: STATS COUNT-UP ANIMATION
+        // ==================================
+        // Fungsi utama untuk animasi hitungan
+        function countUp(element, endValue, duration, suffix = '') {
+            let startValue = 0;
+            let startTime = null;
+            
+            function animate(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = timestamp - startTime;
+                const percentage = Math.min(progress / duration, 1);
+                
+                // Hitung nilai saat ini
+                const currentValue = Math.floor(percentage * endValue);
+                
+                // Update tampilan, menambahkan pemisah ribuan dan suffix
+                element.textContent = currentValue.toLocaleString('id-ID') + suffix;
+
+                if (percentage < 1) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        const statsContainer = document.querySelector('.stats-grid');
+        let hasCounted = false;
+
+        if (statsContainer) {
+            // Intersection Observer untuk mendeteksi saat elemen masuk viewport
+            const statsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        const statItems = entry.target.querySelectorAll('.stat-item');
+                        statItems.forEach(item => {
+                            const numberElement = item.querySelector('.number');
+                            const endValue = parseInt(item.getAttribute('data-end-value'));
+                            const suffix = item.getAttribute('data-suffix') || '';
+                            // Mulai animasi hitungan dengan durasi 2 detik (2000 ms)
+                            countUp(numberElement, endValue, 2000, suffix); 
+                        });
+                        hasCounted = true; // Pastikan animasi hanya berjalan sekali
+                        observer.unobserve(entry.target); // Stop observasi setelah dihitung
+                    }
+                });
+            }, {
+                threshold: 0.5 // Trigger saat 50% elemen terlihat
+            });
+            statsObserver.observe(statsContainer);
+        }
+        
+        // ==================================
+        // LOGIKA JS 10: MODAL S&K & KP
+        // ==================================
+        const skModal = document.getElementById('skModal');
+        const kpModal = document.getElementById('kpModal');
+        const skCloseBtn = document.querySelector('.sk-close');
+        const kpCloseBtn = document.querySelector('.kp-close');
+
+        function openSKModal(e) {
+            if(e) e.preventDefault();
+            skModal.style.display = 'block';
+        }
+        function openKPModal(e) {
+            if(e) e.preventDefault();
+            kpModal.style.display = 'block';
+        }
+
+        skCloseBtn.onclick = function() {
+            skModal.style.display = 'none';
+        }
+        kpCloseBtn.onclick = function() {
+            kpModal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) { // orderModal
+                modal.style.display = 'none';
+            }
+            // Tambahan untuk S&K dan KP
+            if (event.target == skModal) {
+                skModal.style.display = 'none';
+            }
+            if (event.target == kpModal) {
+                kpModal.style.display = 'none';
+            }
+        }
+        
+        // ------------------------------------------
+        // ==================================
+        // LOGIKA JS 11: FAQ ACCORDION
+        // ==================================
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const isActive = header.classList.contains('active');
+
+                // Jika header sudah aktif, tutup
+                if (isActive) {
+                    header.classList.remove('active');
+                    content.classList.remove('active');
+                } else {
+                    // Tutup semua yang aktif sebelum membuka yang baru (opsional: buka banyak)
+                    document.querySelectorAll('.accordion-header.active').forEach(h => {
+                        h.classList.remove('active');
+                        h.nextElementSibling.classList.remove('active');
+                    });
+
+                    // Buka yang diklik
+                    header.classList.add('active');
+                    content.classList.add('active');
+                }
+            });
+        });
+
+        // ------------------------------------------
+        // ==================================
+        // LOGIKA JS 13: SKILL ANIMATION (GARIS & LINGKARAN)
+        // ==================================
+        // Fungsi untuk menjalankan animasi Skill
+        function animateSkills() {
+            // Animate Progress Bars (Garis)
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach((bar) => {
+                const level = bar.getAttribute('data-level');
+                bar.style.width = level + '%';
+            });
+
+            // Animate Skill Circles (Lingkaran)
+            const circleProgresses = document.querySelectorAll('.circle-progress');
+            const circumference = 283; // 2 * PI * R (45)
+
+            circleProgresses.forEach((circle) => {
+                const percentage = parseInt(circle.getAttribute('data-percentage'));
+                const offset = circumference - (percentage / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            });
+        }
+
+        // Observer untuk menjalankan animasi saat elemen SKILLS terlihat
+        const skillsSection = document.getElementById('skills-section');
+        if (skillsSection) {
+            const skillsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSkills();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 }); // Pemicu saat 30% elemen terlihat
+
+            skillsObserver.observe(skillsSection);
+        }
+        // ------------------------------------------
+        
+        // Jalankan efek saat halaman dimuat
+        window.onload = function() {
+            setTimeout(typeWriter, 1000); 
+            AOS.init({
+                once: true, 
+                offset: 50, 
+            });
+            // Atur lebar awal After Image (jika tidak 50%)
+            if (afterImageContainer) {
+                afterImageContainer.style.width = '50%'; 
+            }
+        };
+        
+    </script>
+
+</body>
+</html> 

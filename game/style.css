@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0d1117; /* Dark background */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+    background-color: #161b22; /* Slightly lighter dark container */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    color: #58a6ff;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    padding: 10px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+}
+
+.result {
+    font-size: 1.5em;
+    margin: 25px 0;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #21262d;
+    min-height: 40px; /* Untuk menjaga layout tetap */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.choice {
+    background-color: #238636;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.choice:hover {
+    background-color: #2ea043;
+    transform: scale(1.05);
+}
+
+#reset-btn {
+    background-color: #f85149;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+#reset-btn:hover {
+    background-color: #e5413a;
+}
+
+/* Kelas untuk hasil */
+.win { background-color: #238636 !important; }
+.lose { background-color: #f85149 !important; }
+.draw { background-color: #58a6ff !important; }

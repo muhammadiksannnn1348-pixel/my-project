@@ -1,0 +1,147 @@
+"use client"
+
+export default function Page() {
+  return (
+    <div
+      dangerouslySetInnerHTML={{
+        __html: `
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas X RPL 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <script src="https://unpkg.com/lucide@latest"><\/script>
+    
+    <style>
+        /* Skema Warna Mewah Glow (Ungu, Putih, Kuning) */
+        :root {
+            --color-dark: #1E0A3C;
+            --color-primary: #FAFAFA;
+            --color-secondary: #FFEA00;
+            --color-tertiary: #9932CC;
+            --glow-shadow: 0 0 15px rgba(255, 234, 0, 0.8), 0 0 25px rgba(255, 234, 0, 0.5);
+            --shadow-effect: 0 5px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1E0A3C 0%, #1a1a2e 100%);
+            color: #ccc;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(255, 0, 255, 0.6), 0 0 15px rgba(255, 0, 255, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(255, 0, 255, 1), 0 0 25px rgba(255, 0, 255, 0.5); }
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #222;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            color: #ff00ff;
+            margin-bottom: 20px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        h1:hover, h2:hover, h3:hover {
+            color: #ff66ff;
+            text-shadow: 0 0 8px rgba(255, 0, 255, 0.7);
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 20px;
+            background: #333;
+            color: #ccc;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        header {
+            background-color: #2c2c43;
+            border-bottom: 3px solid #7f00ff;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-primary);
+            padding: 40px 0 20px 0;
+            border-top: 5px solid var(--color-secondary);
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RPL <span style="color: white;">| Rekayasa Perangkat Lunak</span></h1>
+    </header>
+
+    <div class="main-container">
+        <section class="section">
+            <h2>Selamat Datang di Kelas X RPL 1</h2>
+            <p style="text-align: center; font-size: 18px;">
+                Jurusan Rekayasa Perangkat Lunak (RPL) adalah program keahlian yang mendalami proses pengembangan perangkat lunak secara komprehensif.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p style="text-align: center; margin-bottom: 0;">&copy; 2025 Rekayasa Perangkat Lunak | SMK NEGERI 1 PASURUAN</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    <\/script>
+</body>
+</html>
+      `,
+      }}
+    />
+  )
+}

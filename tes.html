@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas X RPL 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <style>
+
+        /* ================================================= */
+        /* SKEMA WARNA MEWAH GLOW & VAR GLOBAL (INTENSIF) */
+        /* ================================================= */
+        :root {
+            --color-dark: #0F001F;      /* Dominasi Utama: Ungu Sangat Gelap (Hampir Hitam) */
+            --color-primary: #EAEAEA;   /* Teks Utama: Putih Kebiruan (Dingin) */
+            --color-secondary: #00FFFF; /* Aksen & Glow: CYAN NEON (Lebih Canggih dari Kuning) */
+            --color-tertiary: #9932CC;   /* Aksen Sekunder: Ungu Terang */
+            --glow-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.4), 0 0 30px rgba(0, 255, 255, 0.2); 
+            --shadow-effect: 0 8px 30px rgba(0, 0, 0, 0.9); /* Shadow Kuat untuk Kedalaman */
+            
+            /* VAR BARU UNTUK FITUR CANGGIH */
+            --terminal-bg: rgba(0, 0, 0, 0.95); /* Terminal lebih gelap */
+            --focus-color: #9932CC; 
+            --risk-high: #FF0050; /* Merah Neon Baru */
+            --risk-low: #00FF99; /* Hijau Neon Baru */
+            transition: all 0.5s ease-in-out; 
+        }
+        
+        /* Keyframe untuk Efek Menyala (Glow) CYAN */
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(0, 255, 255, 0.6), 0 0 15px rgba(0, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(0, 255, 255, 1), 0 0 25px rgba(0, 255, 255, 0.5); }
+        }
+
+        /* ================================================= */
+        /* BASE STYLES & LAYOUT UMUM */
+        /* ================================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--color-dark) 0%, #000000 100%);
+            color: var(--color-primary); 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Halaman Container (Lebih Gelap & Border Glow) */
+        .beranda-container, .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #1a1a1a; /* Lebih gelap */
+            border-radius: 20px;
+            box-shadow: var(--shadow-effect);
+            border: 1px solid rgba(0, 255, 255, 0.2); /* Border Cyan lembut */
+            position: relative;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; 
+        }
+        
+        .hidden { display: none !important; }
+        
+        h1, h2, h3 {
+            text-align: center;
+            color: var(--color-secondary); /* Heading Cyan */
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Section Styling */
+        .section {
+            background: #222;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+            border-left: 5px solid var(--color-secondary); /* Garis Cyan Kiri */
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.5); /* Bayangan Cyan Menyala */
+        }
+        
+        /* Tombol & Link Global */
+        .login-btn, .logout-btn {
+            background-color: var(--color-secondary);
+            color: var(--color-dark); 
+            box-shadow: var(--glow-shadow);
+        }
+
+        /* ================================================= */
+        /* MEMBER DASHBOARD (TATA LETAK STABIL) */
+        /* ================================================= */
+        .member-content-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 600px;
+        }
+
+        /* Sidebar Menu (Background Lebih Gelap) */
+        .menu {
+            flex: 0 0 250px; 
+            background-color: #111;
+            border: 1px solid var(--color-tertiary); /* Border Ungu */
+        }
+        .menu button {
+            color: var(--color-primary);
+        }
+        .menu button.active {
+            background-color: var(--color-tertiary);
+            box-shadow: 0 0 12px var(--color-tertiary);
+            color: var(--color-primary);
+        }
+
+        /* Area Konten Utama */
+        .main-content-area {
+            flex: 1; 
+            background-color: #222;
+            border: 1px solid var(--color-secondary); /* Border Cyan */
+        }
+        
+        /* ================================================= */
+        /* GAYA FITUR CANGGIH (POLISH & GLOW) */
+        /* ================================================= */
+
+        /* Predictive Project Planner */
+        .planner-display {
+            background: var(--terminal-bg);
+            border: 2px solid var(--color-tertiary);
+            transition: border-color 0.3s ease;
+        }
+        .planner-display:hover {
+            border-color: var(--color-secondary);
+            box-shadow: var(--glow-shadow);
+        }
+        .prognostic-diagram {
+            color: var(--risk-low);
+            text-shadow: 0 0 10px var(--risk-low);
+        }
+        .risk-status {
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+        .risk-low {
+            color: var(--risk-low);
+            box-shadow: 0 0 8px var(--risk-low);
+            border: 1px solid var(--risk-low);
+        }
+        .risk-high {
+            color: var(--risk-high);
+            box-shadow: 0 0 10px var(--risk-high);
+            animation: risk-alert 0.5s infinite alternate;
+            border: 1px solid var(--risk-high);
+        }
+        
+        /* Terminal */
+        #terminal-container {
+            background: var(--terminal-bg);
+            border: 2px solid var(--color-secondary);
+            box-shadow: var(--glow-shadow);
+        }
+        .terminal-prompt {
+            color: var(--color-tertiary); /* Ungu */
+        }
+        #terminal-input {
+            color: var(--color-secondary); /* Input Cyan */
+        }
+        .system-message {
+            color: var(--color-secondary);
+            text-shadow: 0 0 5px var(--color-secondary);
+        }
+        
+        /* Code Breaker */
+        #code-breaker {
+            background: var(--terminal-bg);
+            border: 2px solid var(--color-tertiary);
+        }
+        .puzzle-code {
+            color: var(--risk-low); /* Kode Hijau Neon */
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed var(--color-secondary);
+        }
+        #answer-input {
+            background-color: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--color-secondary);
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Tombol di Tech Hub (Dibuat Lebih Seragam) */
+        #advanced-tools button {
+            padding: 10px 18px;
+            background-color: var(--color-tertiary);
+            color: var(--color-primary);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(153, 50, 204, 0.7);
+        }
+        #advanced-tools button:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-dark);
+            box-shadow: var(--glow-shadow);
+        }
+        
+        /* Media Query (Dipertahankan) */
+        @media (max-width: 768px) {
+            .member-content-wrapper {
+                flex-direction: column;
+            }
+            .menu, .main-content-area {
+                width: 100%;
+            }
+            .planner-grid {
+                 grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ================================================= */
+        /* PERBAIKAN: CSS Lainnya (Disederhanakan) */
+        /* ================================================= */
+        
+        /* ... (CSS Beranda, Footer, Login yang tidak berubah signifikan) ... */
+    </style>
+</head>
+<body>
+    
+    <button id="ambient-toggle" onclick="toggleAmbientMode()">
+        <i class="fas fa-eye-slash"></i> Mode Fokus
+    </button>
+
+    <header id="main-header" class="unified-glow-header"> 
+        <div class="header-content-wrap">
+            </div>
+        <a href="javascript:void(0)" class="login-btn" onclick="showPage('login')"><i class="fas fa-sign-in-alt"></i> Login</a> 
+    </header> 
+    <div class="header-spacer"></div>
+
+    <div id="halaman-beranda" class="beranda-container">
+        <h1 id="main-title-beranda"><i class="fas fa-school"></i> SELAMAT DATANG DI X RPL 1</h1>
+        
+        <div class="section jurusan">
+            </div>
+        <div class="section hubungi-admin"> 
+            <h3>Hubungi Admin</h3> 
+            <a href="https://wa.me/6283194798255?text=Halo%20Admin,%20saya%20ingin%20bertanya%20tentang%20kelas%20X%20RPL%201" class="wa-btn" target="_blank"> 
+            <i class="fab fa-whatsapp"></i> Hubungi Admin 
+            </a> 
+        </div> 
+    </div> 
+
+    <div id="halaman-login" class="main-container hidden">
+        <h1 style="color: var(--color-tertiary);"><i class="fas fa-school"></i> X Rekayasa Perangkat Lunak 1</h1>
+        <div id="login" class="login-form-main show">
+            <h2 style="margin-bottom: 30px; color: var(--color-secondary);">Pilih Peran Anda</h2>
+            </div>
+    </div>
+    
+    <div id="halaman-member" class="main-container hidden">
+        <div class="member-header">
+            <h2 id="welcome-message" style="color: var(--color-secondary);">Selamat Datang, [Nama Pengguna]!</h2>
+            <button class="logout-btn" onclick="logout()"> <i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <div class="member-content-wrapper">
+            <div class="menu">
+                <ul id="member-menu" style="list-style: none; padding: 0;">
+                    <li><button onclick="showSection('profile', this)" class="active"><i class="fas fa-id-card"></i> Profil Saya</button></li>
+                    <li><button onclick="showSection('structure', this)"><i class="fas fa-users"></i> Struktur Kelas</button></li>
+                    <li><button onclick="showSection('schedule', this)"><i class="fas fa-calendar-alt"></i> Jadwal</button></li>
+                    <li><button onclick="showSection('anonim', this)"><i class="fas fa-envelope"></i> Kotak Rahasia</button></li>
+                    <li><button onclick="showSection('social', this)"><i class="fas fa-share-alt"></i> Sosial Media</button></li>
+                    <li><button onclick="showSection('advanced-tools', this)"><i class="fas fa-microchip"></i> Tech Hub (Canggih)</button></li>
+                </ul>
+            </div>
+
+            <div class="main-content-area" id="mainContentArea">
+                <div id="profile" class="main-section show">
+                    <h3 style="color: var(--color-tertiary);">Profil Member</h3>
+                    <p>Konten Profil Member...</p>
+                </div>
+
+                <div id="structure" class="main-section"><h3 style="color: var(--color-tertiary);">Struktur Kelas</h3><p>Konten Struktur Kelas...</p></div>
+                <div id="schedule" class="main-section"><h3 style="color: var(--color-tertiary);">Jadwal Pelajaran</h3><p>Konten Jadwal Pelajaran...</p></div>
+                <div id="anonim" class="main-section"><h3 style="color: var(--color-tertiary);">Kotak Rahasia</h3><p>Konten Kotak Rahasia...</p></div>
+                <div id="social" class="main-section"><h3 style="color: var(--color-tertiary);">Sosial Media</h3><p>Konten Sosial Media...</p></div>
+
+
+                <div id="advanced-tools" class="main-section">
+                    <h2 style="color: var(--color-secondary);"><i class="fas fa-terminal"></i> Tech Hub: Advanced Tools</h2>
+
+                    <div class="planner-section" style="margin-bottom: 30px;">
+                        <h3 style="color: var(--color-tertiary);"><i class="fas fa-brain"></i> Predictive Project Planner</h3>
+                        <p style="text-align: center;">Analisis Risiko Proyek '**Aplikasi Inventaris Sekolah**' secara *real-time* (Simulasi AI).</p>
+                        <div class="planner-grid">
+                            <div class="planner-display">
+                                <h4>Probabilitas Sukses</h4>
+                                <div id="risk-display" class="prognostic-diagram">
+                                    // 85%
+                                </div>
+                                <div id="risk-status" class="risk-status risk-low">
+                                    STATUS: RISIKO RENDAH
+                                </div>
+                            </div>
+                            <div class="planner-display">
+                                <h4>Statistik Kinerja Tim</h4>
+                                <p><i class="fas fa-clock"></i> Waktu Sisa: **14 Hari**</p>
+                                <p><i class="fas fa-check-circle"></i> Fitur Selesai: **12/15**</p>
+                                <p><i class="fas fa-exclamation-triangle"></i> Risiko Fitur Tertinggi: **Otentikasi API**</p>
+                                <button onclick="simulateRiskUpdate()" style="margin-top: 10px;">Simulasi Update Data</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-section" style="margin-bottom: 30px;">
+                        <h3 style="color: var(--color-tertiary);"><i class="fas fa-network-wired"></i> Distributed Class Terminal</h3>
+                        <p style="text-align: center;">Jalur komunikasi cepat untuk *snippet* kode dan status tim.</p>
+                        <div id="terminal-container">
+                            <div id="terminal-output">
+                                <div class="terminal-line system-message">
+                                    > [SYSTEM]: Class Terminal v2.1 Online. Latency: 4ms. Masukkan 'HELP' untuk perintah.
+                                </div>
+                            </div>
+                            <div class="terminal-input-area">
+                                <span class="terminal-prompt">X_RPL_1 $</span>
+                                <input type="text" id="terminal-input" placeholder="Masukkan perintah/kode..." onkeydown="handleTerminalInput(event)">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-breaker-section">
+                        <h3 style="color: var(--color-tertiary);"><i class="fas fa-code-branch"></i> Code Breaker Challenge</h3>
+                        <div id="code-breaker">
+                            <p>Temukan bug di kode JavaScript ini. Apa yang harus ditambahkan agar loop berhenti?</p>
+                            <div class="puzzle-code">
+                                <span id="puzzle-text" style="white-space: pre-wrap;">
+                                    const i = 0;\n
+                                    while (i < 5) {\n
+                                        console.log("Looping...");\n
+                                        // BUG: i tidak bertambah\n
+                                    }
+                                </span>
+                            </div>
+                            <input type="text" id="answer-input" placeholder="Jawab (contoh: i++)" required style="width: 80%; max-width: 300px;">
+                            <button onclick="checkCodeBreaker()">Submit Jawaban</button>
+                            <p id="game-feedback" style="margin-top: 10px;"></p>
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            </div>
+
+        <div class="hak-cipta">
+            <p>© 2024 X RPL 1 SMKN 1 PASURUAN. Dibuat dengan <i class="fas fa-heart" style="color: #ff00ff;"></i> oleh Siswa RPL.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Global dan Konstanta (Simulasi)
+        const MEMBER_PASSWORD = 'passwordmember';
+        const MEMBER_ACCESS_NAMES_LIST = ['aziz', 'ulil', 'azam', 'risma', 'rini', 'kaisar', 'mirza']; // Contoh Data
+        let currentUser = null;
+        let currentUserRole = null;
+        let projectRisk = 85; 
+        let isFocusMode = false; 
+
+        // Element Cache
+        const halamanBeranda = document.getElementById('halaman-beranda');
+        const halamanLogin = document.getElementById('halaman-login');
+        const halamanMember = document.getElementById('halaman-member');
+        const mainContentArea = document.getElementById('mainContentArea');
+        const welcomeMessage = document.getElementById('welcome-message');
+
+        // --- Transisi Halaman (Simulasi) ---
+        function showPage(pageId) {
+            const allPages = [halamanBeranda, halamanLogin, halamanMember];
+            allPages.forEach(page => page.classList.add('hidden'));
+
+            if (pageId === 'beranda') {
+                halamanBeranda.classList.remove('hidden');
+            } else if (pageId === 'login') {
+                halamanLogin.classList.remove('hidden');
+            } else if (pageId === 'member') {
+                halamanMember.classList.remove('hidden');
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            currentUserRole = null;
+            showPage('beranda');
+        }
+
+        // --- Manajemen Menu Member (Diperbaiki) ---
+        function showSection(sectionId, element) {
+            const sections = document.querySelectorAll('.main-section');
+            sections.forEach(sec => sec.classList.remove('show'));
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('show');
+            }
+
+            const menuButtons = document.querySelectorAll('#member-menu button');
+            menuButtons.forEach(btn => btn.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            }
+            
+            if (sectionId === 'advanced-tools') {
+                updatePlannerDisplay(); 
+            }
+        }
+        
+        // --- Simulasi Login (Minimal) ---
+        // Anda harus mengisi logika login Anda yang sebenarnya di sini
+
+        // --- Logika Slideshow (Minimal) ---
+        let slideIndex = 1;
+        function plusSlides(n) { showSlides(slideIndex += n); }
+        function showSlides(n) { /* ... (Logika Slideshow Anda) ... */ }
+        
+        /* ================================================= */
+        /* LOGIKA FITUR CANGGIH (Dipertahankan) */
+        /* ================================================= */
+
+        // Fitur 1: Adaptive Ambient Display
+        function toggleAmbientMode() {
+            const body = document.body;
+            const toggleButton = document.getElementById('ambient-toggle');
+            isFocusMode = !isFocusMode;
+            
+            if (isFocusMode) {
+                body.classList.add('deep-focus-mode');
+                toggleButton.innerHTML = '<i class="fas fa-eye"></i> Mode Normal';
+                appendToTerminal(" > [SYSTEM]: Mode Deep Focus: ON.", true);
+            } else {
+                body.classList.remove('deep-focus-mode');
+                toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i> Mode Fokus';
+                appendToTerminal(" > [SYSTEM]: Mode Deep Focus: OFF.", true);
+            }
+        }
+
+        // Fitur 2: Distributed Class Terminal
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalInput = document.getElementById('terminal-input');
+
+        function appendToTerminal(line, isSystem = false) {
+            const output = document.getElementById('terminal-output');
+            if (!output) return; 
+
+            const lineElement = document.createElement('div');
+            lineElement.classList.add('terminal-line');
+            if (isSystem) {
+                lineElement.classList.add('system-message');
+            }
+            lineElement.textContent = line;
+            output.appendChild(lineElement);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function handleTerminalInput(event) {
+            if (event.key === 'Enter') {
+                const command = document.getElementById('terminal-input').value.trim();
+                document.getElementById('terminal-input').value = '';
+                appendToTerminal(`X_RPL_1 $ ${command}`);
+
+                // Logika pemrosesan perintah
+                if (command.toUpperCase() === 'HELP') {
+                    appendToTerminal(" > Perintah: STATUS, CODE [snippet], SIMULATE RISK, CLEAR", true);
+                } else if (command.toUpperCase() === 'STATUS') {
+                    appendToTerminal(` > [AI-CORE]: Project Risk: ${projectRisk}%. Mode: ${isFocusMode ? 'FOCUS' : 'NORMAL'}`, true);
+                } else if (command.toUpperCase() === 'SIMULATE RISK') {
+                    simulateRiskUpdate();
+                } else if (command.toUpperCase() === 'CLEAR') {
+                    document.getElementById('terminal-output').innerHTML = '';
+                    appendToTerminal(" > [SYSTEM]: Terminal dibersihkan.", true);
+                } else if (command.toUpperCase().startsWith('CODE ')) {
+                    const codeSnippet = command.substring(5).trim();
+                    appendToTerminal(` > [NETWORK]: Snippet kode dikirim oleh ${currentUser || 'Anonim'}.`, true);
+                    appendToTerminal(`   CODE: ${codeSnippet}`, true);
+                } else {
+                    appendToTerminal(` > [ERROR]: Perintah '${command}' tidak dikenali.`, true);
+                }
+            }
+        }
+        
+        // Fitur 3: Predictive Project Planner
+        function updatePlannerDisplay() {
+            const display = document.getElementById('risk-display');
+            const status = document.getElementById('risk-status');
+
+            if (!display || !status) return;
+
+            display.textContent = `// ${projectRisk}%`;
+            
+            display.style.color = projectRisk > 60 ? 'var(--risk-low)' : 'var(--risk-high)';
+            
+            status.classList.remove('risk-low', 'risk-high');
+            if (projectRisk > 60) {
+                status.textContent = "STATUS: RISIKO RENDAH";
+                status.classList.add('risk-low');
+            } else {
+                status.textContent = "STATUS: RISIKO TINGGI. PERHATIAN!";
+                status.classList.add('risk-high');
+            }
+        }
+
+        function simulateRiskUpdate() {
+            const change = Math.floor(Math.random() * 20) - 10; 
+            projectRisk = Math.min(100, Math.max(0, projectRisk + change));
+            updatePlannerDisplay();
+            appendToTerminal(` > [AI-CORE]: Data baru masuk. Probabilitas Proyek di-update menjadi ${projectRisk}%.`, true);
+        }
+
+        // Fitur Tambahan: Mini Game Code Breaker
+        function checkCodeBreaker() {
+            const answer = document.getElementById('answer-input').value.toLowerCase().trim();
+            const feedback = document.getElementById('game-feedback');
+
+            if (answer.includes('i++') || answer.includes('i=i+1') || answer.includes('i += 1')) {
+                feedback.innerHTML = `<i class="fas fa-medal achievement-badge"></i> **[ACHIEVEMENT UNLOCKED]**! Jawaban Benar! Anda Mendapat **+10XP**!`;
+                feedback.style.color = 'var(--risk-low)';
+            } else {
+                feedback.innerHTML = '<i class="fas fa-times-circle" style="color: var(--risk-high);"></i> Jawaban Salah. Petunjuk: Loop ini akan berjalan selamanya (Infinite Loop).';
+                feedback.style.color = 'var(--color-primary)';
+            }
+        }
+
+        /* ------------------------------------------- */
+        /* INISIALISASI HALAMAN */
+        /* ------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('beranda');
+            updatePlannerDisplay();
+            
+            const puzzleTextElement = document.getElementById('puzzle-text');
+            if (puzzleTextElement) {
+                puzzleTextElement.innerHTML = ''; 
+                new Typed('#puzzle-text', {
+                    strings: [
+                        "const i = 0;", 
+                        "while (i < 5) {", 
+                        "    console.log(\"Looping...\");", 
+                        "    // BUG: i tidak bertambah", 
+                        "}"
+                    ],
+                    typeSpeed: 30,
+                    backSpeed: 10,
+                    loop: false,
+                    showCursor: false
+                });
+            }
+        });
+        
+    </script>
+</body>
+</html>
